@@ -54,6 +54,8 @@ Technique :
 - thème clair et sombre, lisible sur téléphone ;
 - français correct.
 Écris d'abord tout le contenu du cours comme données (tableaux d'objets), puis le code qui les affiche : c'est plus court et plus fiable.
+Dans les données, place toujours la bonne réponse en premier ; le code mélange l'ordre des réponses à chaque affichage (mélange de Fisher-Yates), sinon la bonne réponse se devine à sa position.
+Si tu dois réduire le volume, garde en priorité les QCM et les écarts notes / sources.
 
 **Livraison**
 - Si tu peux créer un fichier téléchargeable ou un aperçu (canvas, artifact), fais-le et nomme le fichier `revision-[matiere].html`.
