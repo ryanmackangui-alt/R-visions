@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Crée ton appli de révision avec une IA</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: Inter, "DejaVu Sans", sans-serif; color: #1d1b2e; font-size: 10.6pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 4px; letter-spacing: -0.02em; color: #4b1fa8; }
+h2 { font-size: 15pt; margin: 0 0 8px; color: #4b1fa8; }
+h3 { font-size: 11.5pt; margin: 12px 0 4px; }
+p { margin: 4px 0 8px; }
+.sub { font-size: 12pt; color: #5b5872; margin-bottom: 14px; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.principe { background: #f1ecff; border-radius: 16px; padding: 14px 16px; margin: 8px 0 14px; }
+.flow { display: flex; align-items: stretch; gap: 8px; margin: 8px 0 6px; }
+.flow .b { flex: 1; background: #fff; border-radius: 12px; padding: 10px 10px; text-align: center; border: 2px solid #d9ccff; }
+.flow .b .n { display: inline-block; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; background: #4b1fa8; color: #fff; font-weight: 800; font-size: 10pt; margin-bottom: 4px; }
+.flow .b b { display: block; font-size: 11pt; margin-bottom: 2px; }
+.flow .b span { font-size: 9pt; color: #5b5872; }
+.flow .op { align-self: center; font-size: 20pt; font-weight: 800; color: #4b1fa8; }
+.flow .b.res { background: #4b1fa8; border-color: #4b1fa8; color: #fff; }
+.flow .b.res span { color: #e6dcff; }
+.flow .b.res .n { background: #fff; color: #4b1fa8; }
+.big { font-size: 12pt; font-weight: 700; text-align: center; margin: 6px 0 0; }
+.def { border-left: 4px solid #ffb020; background: #fff6e2; border-radius: 0 10px 10px 0; padding: 8px 12px; margin: 10px 0; }
+ol.steps { list-style: none; padding: 0; margin: 6px 0 0; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 7px 0 7px 40px; border-bottom: 1px dashed #ddd7ee; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 27px; height: 27px; border-radius: 9px; background: #ffb020; color: #1d1b2e; font-weight: 800; text-align: center; line-height: 27px; }
+ol.steps b { color: #1d1b2e; }
+.prompt { border: 2.5px dashed #4b1fa8; border-radius: 14px; padding: 11px 14px; font-size: 8.9pt; line-height: 1.38; white-space: pre-wrap; background: #fbf9ff; }
+.prompt .fill { background: #ffe08a; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+.note { font-size: 9.5pt; color: #5b5872; }
+.grid2 { display: flex; gap: 12px; }
+.grid2 > div { flex: 1; }
+.card { border: 1.5px solid #e2dcf3; border-radius: 12px; padding: 10px 13px; margin: 0 0 12px; }
+.card.warn { border-color: #f3b3ad; background: #fff3f2; }
+.card.ok { border-color: #b7e2c5; background: #f1fbf4; }
+.card ul { margin: 4px 0 0; padding-left: 18px; }
+.card li { margin: 3px 0; }
+.say { font-style: italic; color: #4b1fa8; }
+.foot { margin-top: 10px; font-size: 8.5pt; color: #8a86a0; text-align: center; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>Crée ton appli de révision avec une IA</h1>
+  <p class="sub">Gratuit · aucune connaissance en informatique · environ 10 minutes</p>
+
+  <div class="principe">
+    <h2 style="margin-bottom:2px">Le principe : tu envoies 2 choses à une IA, elle fait le reste</h2>
+    <div class="flow">
+      <div class="b"><div class="n">1</div><b>Le prompt</b><span>le texte de la page 2, déjà écrit pour toi</span></div>
+      <div class="op">+</div>
+      <div class="b"><div class="n">2</div><b>Ton cours en pièces jointes</b><span>photos du cahier, fiches, polycopiés, exercices… tout ce que tu as</span></div>
+      <div class="op">→</div>
+      <div class="b res"><div class="n">✓</div><b>Ton appli de révision</b><span>cours au propre, quiz, flashcards, exercices corrigés, contrôle blanc noté</span></div>
+    </div>
+    <p class="big">Tu n'as rien à trier ni à réécrire : tu envoies tout ce que tu as, l'IA se charge du reste.</p>
+  </div>
+
+  <div class="def"><b>Un « prompt », c'est quoi ?</b> C'est le message que tu écris à une IA pour lui dire ce que tu veux. Celui de la page 2 est déjà prêt : tu n'as qu'à le copier-coller.</div>
+
+  <h2 style="margin-top:14px">Étape par étape</h2>
+  <ol class="steps">
+    <li><b>Rassemble ton cours.</b> Prends en photo les pages de ton cahier sur le chapitre du contrôle (bien droites, bien éclairées, une page par photo). Ajoute tes fiches, tes polycopiés, tes exercices, le PDF du prof si tu l'as. <b>Tout ce que tu as sur ce cours.</b></li>
+    <li><b>Ouvre une IA</b> : ChatGPT, Gemini, Le Chat (Mistral), Copilot, Claude…</li>
+    <li><b>Ajoute ton cours en pièces jointes</b> avec le bouton trombone 📎 ou « + » à côté de la zone de message.</li>
+    <li><b>Copie-colle le prompt de la page 2</b> dans la zone de message. Remplis les deux lignes surlignées en jaune (ta classe, ton contrôle). Pas le temps ? Laisse-les telles quelles : l'IA devinera grâce à ton cours.</li>
+    <li><b>Envoie</b> et attends quelques minutes : l'IA lit ton cours, le vérifie, puis fabrique ton appli.</li>
+    <li><b>Récupère ton appli.</b> Si l'IA te donne un fichier à télécharger, télécharge-le. Si elle te donne du code : copie-le en entier dans le Bloc-notes (Windows) ou TextEdit (Mac, menu Format › Convertir au format texte), puis enregistre-le sous le nom <b>revision.html</b> (sous Windows, choisis « Tous les fichiers » dans « Type »).</li>
+    <li><b>Double-clique sur le fichier</b> : ton appli s'ouvre dans ton navigateur. Elle se souvient de tes progrès.</li>
+  </ol>
+  <p class="note" style="margin-top:8px">💡 Fais-le sur un ordinateur : sur téléphone, ouvrir le fichier est souvent compliqué. Certaines IA affichent aussi un « aperçu » de l'appli directement dans la conversation.</p>
+</section>
+
+<section class="page">
+  <h2>Le prompt à copier-coller</h2>
+  <p class="note" style="margin-top:0">Copie tout le texte du cadre, colle-le dans l'IA <b>avec ton cours en pièces jointes</b>, remplis les zones jaunes (ou laisse-les), puis envoie.<br>Plus facile à copier depuis ce lien : <b>{{LIEN}}</b></p>
+  <div class="prompt">{{PROMPT}}</div>
+</section>
+
+<section class="page">
+  <h2>Si ça ne marche pas</h2>
+  <p>Réponds simplement à l'IA, dans la même conversation :</p>
+  <div class="card">
+    <ul>
+      <li><b>La page est blanche ou un bouton ne marche pas</b> → <span class="say">« Le fichier ne marche pas : [dis ce que tu vois]. Corrige-le et redonne-moi le fichier complet. »</span></li>
+      <li><b>Le code s'arrête au milieu</b> → <span class="say">« Continue exactement où tu t'es arrêté. »</span> Si ça recommence : <span class="say">« Refais une appli plus courte mais complète. »</span></li>
+      <li><b>L'IA te pose des questions</b> → réponds-lui, puis écris <span class="say">« Maintenant, fabrique l'appli. »</span></li>
+      <li><b>Il manque une partie du cours</b> → <span class="say">« Tu as oublié [la partie]. Ajoute-la et redonne-moi le fichier complet. »</span></li>
+      <li><b>Les questions sont trop faciles</b> → <span class="say">« Rends le quiz et le contrôle blanc plus difficiles, avec plus de pièges. »</span></li>
+    </ul>
+  </div>
+
+  <h2 style="margin-top:16px">Pour bien réviser avec ton appli</h2>
+  <div class="card ok">
+    <ul>
+      <li><b>Commence par le quiz</b>, avant de relire : te tromper d'abord t'aide à mieux retenir ensuite.</li>
+      <li>Lis ensuite le cours, surtout les encadrés <b>« Attention, piège »</b> et <b>« Erreur dans tes notes »</b>.</li>
+      <li>Fais les flashcards <b>à voix haute</b>, avant de retourner la carte.</li>
+      <li>Refais <b>« Mes erreurs »</b> jusqu'à ce qu'il n'en reste plus aucune.</li>
+      <li>Fais les exercices <b>sur une feuille</b>, puis regarde la correction.</li>
+      <li>Passe le <b>contrôle blanc</b> la veille, et refais tes erreurs le matin du contrôle.</li>
+      <li>Révise plusieurs petits moments plutôt qu'une seule fois longtemps, et <b>dors</b> : c'est pendant le sommeil que ta mémoire range ce que tu as appris.</li>
+    </ul>
+  </div>
+
+  <h2 style="margin-top:16px">Attention</h2>
+  <div class="card warn">
+    <ul>
+      <li><b>L'IA peut se tromper.</b> Elle te signale les erreurs qu'elle trouve dans tes notes et les points dont elle n'est pas sûre : lis ces passages. En cas de doute, <b>c'est ton prof qui a raison</b>.</li>
+      <li><b>Âge minimum :</b> beaucoup d'IA en demandent un (souvent 13 ans, parfois 18 ans). Vérifie, ou fais-le avec un parent.</li>
+      <li><b>N'envoie pas d'informations personnelles</b> : ton nom complet, ton adresse, des photos de toi ou de tes camarades. Envoie seulement ton cours.</li>
+      <li><b>L'appli ne révise pas à ta place.</b> Elle t'aide à t'entraîner : c'est en répondant aux questions que tu apprends.</li>
+    </ul>
+  </div>
+  <p class="foot">Tu peux partager ce document librement.</p>
+</section>
+
+</body>
+</html>
