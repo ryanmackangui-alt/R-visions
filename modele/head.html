@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révision Propriété intellectuelle</title>
-<meta name="description" content="Application de révision du cours de droit de la propriété intellectuelle (R5.02, A. Mbotaingar) : cours complété et vérifié, mémento des articles, flashcards, QCM difficiles, cas pratiques et examen blanc.">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -150,17 +150,16 @@ details.ans>summary{cursor:pointer;color:var(--acc);font-weight:650}
 <header class="top">
   <div class="topin">
     <a class="brand" href="#home" aria-label="Accueil">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--acc)"/><circle cx="15" cy="15" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M18.2 12.3a4 4 0 1 0 0 5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>Propriété intellectuelle</span>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="var(--acc)"/><text x="15" y="20.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">{{INITIAL}}</text></svg>
+      <span>{{BRAND}}</span>
     </a>
     <nav class="tabs" id="tabs">
       <a href="#home" data-v="home">Accueil</a>
       <a href="#cours" data-v="cours">Cours</a>
       <a href="#fiche" data-v="fiche">Fiche express</a>
-      <a href="#articles" data-v="articles">Articles &amp; arrêts</a>
-      <a href="#cartes" data-v="cartes">Flashcards</a>
+{{REFS_TAB}}      <a href="#cartes" data-v="cartes">Flashcards</a>
       <a href="#quiz" data-v="quiz">QCM</a>
-      <a href="#cas" data-v="cas">Cas &amp; questions de cours</a>
+      <a href="#cas" data-v="cas">{{CAS_TAB}}</a>
       <a href="#pieges" data-v="pieges">Pièges</a>
       <a href="#examen" data-v="examen">Examen blanc</a>
     </nav>

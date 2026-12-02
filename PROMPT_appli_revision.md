@@ -1,6 +1,16 @@
 # Prompt — Application de révision pour un cours
 
-Copie tout ce qui est sous la ligne, remplis le bloc `<infos>`, joins tes fichiers (support, plan, sujets d'annales) et envoie.
+## Méthode rapide (recommandée)
+
+Ouvre une session Claude Code sur ce dépôt, joins tes fichiers et écris simplement :
+
+> Crée l'appli de révision pour mon cours de [matière] de [prof]. Mes notes sont dans Notion (page « … »). Examen le [date], j'ai [durée] pour réviser, format : [QCM / cas pratiques / exercices]. Le prof est très exigeant.
+
+Claude applique alors automatiquement la procédure du dépôt (`.claude/skills/appli-revision/SKILL.md`) et réutilise le moteur commun de `modele/` : il n'a plus qu'à écrire le contenu du cours, ce qui donne à chaque fois le même niveau de qualité.
+
+## Prompt complet (hors de ce dépôt)
+
+Pour un autre outil ou une autre IA, copie tout ce qui est sous la ligne, remplis le bloc `<infos>`, joins tes fichiers (support, plan, sujets d'annales) et envoie.
 
 ---
 
@@ -66,6 +76,7 @@ Le prof est exigeant : les questions doivent être difficiles et discriminantes.
 </exigence_de_difficulte>
 
 <specifications_techniques>
+- Si le dépôt contient `modele/` et `outils/`, réutilise ce moteur commun : écris seulement `<dossier>/contenu.js` en suivant `modele/contenu-exemple.js`, puis lance `node outils/build.js <dossier>` et `node outils/test.js <dossier>`.
 - Un seul fichier HTML autonome (CSS et JS inclus), sans dépendance hormis une police Google Fonts. Doit fonctionner hors ligne une fois chargé.
 - Onglets : Accueil (progression + programme), Cours, Fiche express, Références (si pertinent), Flashcards, QCM, Cas / exercices, Pièges, Examen blanc.
 - Progression stockée en localStorage avec un préfixe propre à cette matière, et bouton de réinitialisation.

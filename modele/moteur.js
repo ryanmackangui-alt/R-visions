@@ -1,27 +1,36 @@
 /* =========================================================
-   MOTEUR
+   MOTEUR COMMUN — ne pas modifier pour un cours : tout le spécifique
+   est dans <dossier>/contenu.js (CONFIG, CHAPTERS, REFS, DEFS, QB…)
    ========================================================= */
+const _REFS = typeof REFS !== 'undefined' ? REFS : [];
+const _REFS2 = typeof REFS2 !== 'undefined' ? REFS2 : [];
+const _OPEN = typeof OPEN !== 'undefined' ? OPEN : [];
+const _CASES = typeof CASES !== 'undefined' ? CASES : [];
+const _TRAPS = typeof TRAPS !== 'undefined' ? TRAPS : [];
+const _EXPRESS = typeof EXPRESS !== 'undefined' ? EXPRESS : '';
+const P = (CONFIG.prefix || 'app') + '_';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('pi_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('pi_' + k, JSON.stringify(v)); } catch (e) { } },
-  del(k) { try { localStorage.removeItem('pi_' + k); } catch (e) { } }
+  get(k, d) { try { const v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) { } },
+  del(k) { try { localStorage.removeItem(P + k); } catch (e) { } }
 };
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800); }
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
 /* Questions « numéros d’articles » générées depuis le mémento */
-const ALLREF = ARTS.concat(CASES_LAW);
-ALLREF.forEach(([ref, txt], i) => {
+const ALLREF = _REFS.concat(_REFS2);
+const HAS_REFS = ALLREF.length >= 7;
+if (HAS_REFS) ALLREF.forEach(([ref, txt], i) => {
   const others = shuffle(ALLREF.filter((x, j) => j !== i));
   QB.push({ id: 'art-a' + i, ch: 'art', text: 'Quelle référence correspond à : « ' + txt + ' » ?', opts: [ref, ...others.slice(0, 3).map(x => x[0])], exp: ref + ' — ' + txt + '.' });
   QB.push({ id: 'art-b' + i, ch: 'art', text: 'Que prévoit / décide : ' + ref + ' ?', opts: [txt, ...others.slice(3, 6).map(x => x[1])], exp: ref + ' — ' + txt + '.' });
 });
-const LABELS = Object.assign({}, CH_LABEL, { art: 'Numéros d’articles & arrêts' });
-const CARDS = DEFS.map(([f, b, ch]) => ({ f, b, ch })).concat(ALLREF.map(([ref, txt, ch]) => ({ f: ref, b: txt, ch, art: 1 })), ALLREF.map(([ref, txt, ch]) => ({ f: 'Quel texte ? ' + txt, b: ref, ch, art: 1 })));
+const LABELS = Object.assign({}, CH_LABEL, HAS_REFS ? { art: CONFIG.refsQuizLabel || 'Références' } : {});
+const CARDS = DEFS.map(([f, b, ch]) => ({ f, b, ch })).concat(HAS_REFS ? ALLREF.map(([ref, txt, ch]) => ({ f: ref, b: txt, ch, art: 1 })) : [], HAS_REFS ? ALLREF.map(([ref, txt, ch]) => ({ f: 'Quelle référence ? ' + txt, b: ref, ch, art: 1 })) : []);
 
 const app = $('#app');
 let cleanup = null;
@@ -41,9 +50,9 @@ function viewHome() {
     ['Diagnostic à froid — 16 questions, avant toute relecture. Se tromper d’abord fait mieux retenir ensuite.', '#quiz/diag', !!d.diag, '8 min'],
     ['Fiche express, puis lecture du cours en commençant par tes chapitres les plus faibles au diagnostic. Lis surtout les encadrés orange : ce sont les erreurs de tes notes.', '#fiche', nRead >= CHAPTERS.length, '50 min'],
     ['QCM thème par thème, corrigé immédiat. Viser 80 % partout ; refaire tout thème en dessous.', '#quiz', Object.keys(CH_LABEL).every(k => (b[k] || 0) >= 80), '35 min'],
-    ['Flashcards : les cartes ratées reviennent jusqu’à ce que tu les saches. Numéros d’articles inclus.', '#cartes', nKnown >= CARDS.length * .8, '20 min'],
+    ['Flashcards : les cartes ratées reviennent jusqu’à ce que tu les saches.' + (HAS_REFS ? ' Références incluses.' : ''), '#cartes', nKnown >= CARDS.length * .8, '20 min'],
     ['Pause de 10 minutes, sans écran. Elle fait partie du programme.', '#home', false, '10 min'],
-    ['Deux questions de cours et deux cas pratiques : rédige de tête, puis corrige-toi avec la grille.', '#cas', (d.cas || 0) >= 4, '30 min'],
+    ...(_CASES.length + _OPEN.length ? [['Deux questions de cours et deux cas pratiques : rédige de tête, puis corrige-toi avec la grille.', '#cas', (d.cas || 0) >= 4, '30 min']] : []),
     ['Examen blanc chronométré, puis reprise de « Mes erreurs ».', '#examen', b.exam != null && b.exam >= 14, '30 min']
   ];
   const morning = [
@@ -54,9 +63,9 @@ function viewHome() {
   app.innerHTML = `
 <div class="hero">
   <div class="card">
-    <span class="pill acc">R5.02 · Environnement juridique · A. Mbotaingar</span>
-    <h1 style="margin-top:10px">Réviser la propriété intellectuelle</h1>
-    <p class="muted">Introduction, droit d’auteur (conditions, droits patrimoniaux, droit moral) et titularité. Tes notes ont été complétées et confrontées au Code de la propriété intellectuelle : chaque écart est signalé.</p>
+    <span class="pill acc">${CONFIG.module}</span>
+    <h1 style="margin-top:10px">${CONFIG.heading}</h1>
+    <p class="muted">${CONFIG.intro}</p>
     <div class="row" style="margin-top:14px"><a class="btn pri" href="#quiz/diag">Commencer par le diagnostic →</a><a class="btn" href="#fiche">Fiche express</a><a class="btn" href="#cours">Cours</a></div>
   </div>
   <div class="card grid" style="gap:16px">
@@ -98,18 +107,19 @@ function viewCours(arg) {
 
 /* ---------- Fiche express ---------- */
 function viewFiche() {
-  app.innerHTML = `<h2>Fiche express</h2><p class="muted">Ce qu’il faut pouvoir réciter sans support. Lis un bloc, cache l’écran, redis-le à voix haute, vérifie.</p>${EXPRESS}
+  app.innerHTML = `<h2>Fiche express</h2><p class="muted">Ce qu’il faut pouvoir réciter sans support. Lis un bloc, cache l’écran, redis-le à voix haute, vérifie.</p>${_EXPRESS}
 <div class="row" style="justify-content:center;margin-top:18px"><a class="btn pri" href="#cartes">S’entraîner en flashcards →</a><a class="btn" href="#pieges">Voir les pièges</a></div>`;
 }
 
-/* ---------- Articles & arrêts ---------- */
+/* ---------- Références ---------- */
 function viewArticles() {
-  const row = ([ref, txt, ch]) => `<tr data-s="${esc((ref + ' ' + txt).toLowerCase())}"><td><span class="art">${ref}</span></td><td>${txt}</td><td><a class="small" href="#cours/${ch}">${LABELS[ch]}</a></td></tr>`;
-  app.innerHTML = `<h2>Articles & arrêts</h2>
-<p class="muted">M. Mbotaingar est précis sur les références : voici toutes celles du cours. Masque la colonne de droite avec la main et retrouve le contenu ; puis l’inverse.</p>
-<div class="row" style="margin:10px 0"><input type="search" id="f" placeholder="Filtrer : « L. 121 », « logiciel », « 2012 »…" aria-label="Filtrer"><a class="btn sm" href="#quiz/art">QCM sur les numéros →</a></div>
-<div class="tw"><table class="t" id="tb"><tr><th style="width:190px">Référence</th><th>Contenu</th><th style="width:170px">Chapitre</th></tr>${ARTS.map(row).join('')}<tr><th colspan="3">Jurisprudence et textes internationaux</th></tr>${CASES_LAW.map(row).join('')}</table></div>
-<div class="box tip"><span class="bt">Astuce mémo</span><p><b>L. 111</b> nature du droit · <b>L. 112</b> œuvres protégées · <b>L. 113</b> titulaires · <b>L. 121</b> droit moral · <b>L. 122</b> droits patrimoniaux · <b>L. 123</b> durée · <b>L. 131-132</b> contrats · <b>L. 331-335</b> sanctions. Le numéro suit le plan du code : retrouve le thème, tu retrouves l’article.</p></div>`;
+  if (!HAS_REFS) return viewHome();
+  const row = ([ref, txt, ch]) => `<tr data-s="${esc((ref + ' ' + txt).toLowerCase())}"><td><span class="art">${ref}</span></td><td>${txt}</td><td><a class="small" href="#cours/${ch}">${LABELS[ch] || ''}</a></td></tr>`;
+  app.innerHTML = `<h2>${CONFIG.refsTab}</h2>
+<p class="muted">${CONFIG.refsIntro || 'Toutes les références du cours. Masque une colonne et retrouve l’autre.'}</p>
+<div class="row" style="margin:10px 0"><input type="search" id="f" placeholder="Filtrer…" aria-label="Filtrer"><a class="btn sm" href="#quiz/art">QCM sur les références →</a></div>
+<div class="tw"><table class="t" id="tb"><tr><th style="width:190px">Référence</th><th>Contenu</th><th style="width:170px">Chapitre</th></tr>${_REFS.map(row).join('')}${_REFS2.length ? `<tr><th colspan="3">${CONFIG.refs2Title || 'Autres références'}</th></tr>${_REFS2.map(row).join('')}` : ''}</table></div>
+${CONFIG.refsTip ? `<div class="box tip"><span class="bt">Astuce mémo</span><p>${CONFIG.refsTip}</p></div>` : ''}`;
   $('#f').oninput = e => { const v = e.target.value.toLowerCase(); $$('#tb tr[data-s]').forEach(tr => tr.style.display = tr.dataset.s.includes(v) ? '' : 'none'); };
 }
 
@@ -120,7 +130,7 @@ function viewCartes(arg) {
   let idx = CARDS.map((c, i) => i).filter(i => mode === 'all' ? true : mode === 'art' ? CARDS[i].art && !kn[i] : !kn[i]);
   let queue = shuffle(idx), flipped = false, seen = 0;
   const head = `<h2>Flashcards</h2><div class="row" style="margin-bottom:6px">
-<a class="btn sm ${mode === 'todo' ? 'pri' : ''}" href="#cartes/todo">À apprendre</a><a class="btn sm ${mode === 'art' ? 'pri' : ''}" href="#cartes/art">Articles seulement</a><a class="btn sm ${mode === 'all' ? 'pri' : ''}" href="#cartes/all">Toutes (${CARDS.length})</a></div>
+<a class="btn sm ${mode === 'todo' ? 'pri' : ''}" href="#cartes/todo">À apprendre</a>${HAS_REFS ? `<a class="btn sm ${mode === 'art' ? 'pri' : ''}" href="#cartes/art">Références seulement</a>` : ''}<a class="btn sm ${mode === 'all' ? 'pri' : ''}" href="#cartes/all">Toutes (${CARDS.length})</a></div>
 <p class="muted small">Réponds à voix haute <b>avant</b> de retourner la carte. « À revoir » la remet dans la pile quelques cartes plus loin.</p>`;
   function draw() {
     if (!queue.length) { app.innerHTML = head + `<div class="card" style="text-align:center;max-width:640px;margin:18px auto"><h3 style="margin-top:0">Pile terminée</h3><p class="muted">${seen} carte${seen > 1 ? 's' : ''} vues. Reviens-y demain matin : c’est le rappel espacé qui fixe.</p><div class="row" style="justify-content:center"><a class="btn pri" href="#quiz">Passer aux QCM →</a><a class="btn" href="#cartes/all">Tout revoir</a></div></div>`; return; }
@@ -200,12 +210,12 @@ ${weak.length ? `<p><b>À travailler en priorité :</b></p><div class="row" styl
 /* ---------- Cas & questions de cours ---------- */
 function viewCas() {
   const grid = (pts, id) => `<details class="ans"><summary>J’ai rédigé — voir la grille de correction</summary><div data-g="${id}">${pts.map(p => `<label class="chk"><input type="checkbox"><span>${p}</span></label>`).join('')}<p class="small muted" style="margin-top:8px">Coche ce que ta réponse contenait vraiment. <b class="sc"></b></p></div></details>`;
-  app.innerHTML = `<h2>Cas pratiques & questions de cours</h2>
-<p class="muted">Écris ta réponse sur papier, sans le cours, <b>avant</b> d’ouvrir la grille. Méthode du cas pratique : faits utiles → qualification → règle (avec l’article) → application → conclusion.</p>
-<h3>Cas pratiques</h3>
-${CASES.map((c, i) => `<details class="card case"><summary>${c.t}</summary><div class="facts">${c.facts}</div>${c.qs.map((x, j) => `<p><b>${x.q}</b></p>${grid(x.pts, 'c' + i + '-' + j)}`).join('')}</details>`).join('')}
-<h3>Questions de cours</h3>
-${OPEN.map((o, i) => `<details class="card case"><summary>${o.t}</summary><p class="muted small" style="margin-top:8px">10 minutes, un plan en deux parties, les articles cités.</p>${grid(o.pts, 'o' + i)}</details>`).join('')}`;
+  app.innerHTML = `<h2>${CONFIG.casTab}</h2>
+<p class="muted">Écris ta réponse sur papier, sans le cours, <b>avant</b> d’ouvrir la grille. ${CONFIG.casMethod || ''}</p>
+${_CASES.length ? '<h3>Cas pratiques</h3>' : ''}
+${_CASES.map((c, i) => `<details class="card case"><summary>${c.t}</summary><div class="facts">${c.facts}</div>${c.qs.map((x, j) => `<p><b>${x.q}</b></p>${grid(x.pts, 'c' + i + '-' + j)}`).join('')}</details>`).join('')}
+${_OPEN.length ? '<h3>Questions de cours</h3>' : ''}
+${_OPEN.map((o, i) => `<details class="card case"><summary>${o.t}</summary><p class="muted small" style="margin-top:8px">10 minutes, un plan en deux parties, les articles cités.</p>${grid(o.pts, 'o' + i)}</details>`).join('')}`;
   $$('[data-g]').forEach(g => {
     const boxes = $$('input', g), sc = $('.sc', g); let counted = false;
     const upd = () => { const n = boxes.filter(b => b.checked).length; sc.textContent = n + ' / ' + boxes.length + (n === boxes.length ? ' — complet.' : n >= boxes.length * .6 ? ' — correct, complète les manques.' : ' — à reprendre : relis le chapitre et recommence demain matin.'); if (!counted && n) { counted = true; const d = done(); d.cas = (d.cas || 0) + 1; store.set('done', d); } };
@@ -217,7 +227,7 @@ ${OPEN.map((o, i) => `<details class="card case"><summary>${o.t}</summary><p cla
 function viewPieges() {
   app.innerHTML = `<h2>Pièges et écarts entre tes notes et les textes</h2>
 <p class="muted">À relire en dernier ce soir et en premier demain matin.</p>
-<div class="grid g2">${TRAPS.map(([t, h]) => `<div class="box trap" style="margin:0"><span class="bt">${t}</span><p>${h}</p></div>`).join('')}</div>
+<div class="grid g2">${_TRAPS.map(([t, h]) => `<div class="box trap" style="margin:0"><span class="bt">${t}</span><p>${h}</p></div>`).join('')}</div>
 <div class="row" style="justify-content:center;margin-top:18px"><a class="btn pri" href="#examen">Passer l’examen blanc →</a></div>`;
 }
 
@@ -226,15 +236,16 @@ function viewExamen() {
   const b = best();
   app.innerHTML = `<div class="card" style="max-width:720px;margin:0 auto"><span class="pill acc">Examen blanc</span>
 <h2 style="margin-top:10px">30 questions · 25 minutes · note sur 20</h2>
-<ul><li>22 questions de fond réparties sur les 8 chapitres, 8 questions de références.</li><li>Aucune correction pendant l’épreuve ; corrigé détaillé à la fin.</li><li>Objectif : 14 / 20. En dessous, reprends « Mes erreurs ».</li></ul>
+<ul><li>${HAS_REFS ? '22 questions de fond réparties sur tous les chapitres, 8 questions de références' : '30 questions réparties sur tous les chapitres'}.</li><li>Aucune correction pendant l’épreuve ; corrigé détaillé à la fin.</li><li>Objectif : 14 / 20. En dessous, reprends « Mes erreurs ».</li></ul>
 ${b.exam != null ? `<p class="muted">Meilleure note : <b>${String(b.exam.toFixed(1)).replace('.', ',')} / 20</b></p>` : ''}
 <button class="btn pri" id="go">Démarrer</button></div>`;
   $('#go').onclick = startExam;
 }
 function startExam() {
   const chs = Object.keys(CH_LABEL);
-  let items = chs.flatMap(k => pick(k, 3)).slice(0, 22);
-  items = shuffle(items.concat(pick('art', 8)));
+  const nFond = HAS_REFS ? 22 : 30, per = Math.ceil(nFond / chs.length);
+  let items = shuffle(chs.flatMap(k => pick(k, per))).slice(0, nFond);
+  items = shuffle(items.concat(HAS_REFS ? pick('art', 8) : []));
   const qs = items.map(prepQ), ans = {}; let i = 0, left = 25 * 60;
   const timer = setInterval(() => { left--; const t = $('#tm'); if (t) t.textContent = fmt(left); if (left <= 0) finish(); }, 1000);
   cleanup = () => clearInterval(timer);
@@ -270,6 +281,7 @@ ${!good && a != null ? `<p class="small" style="color:var(--bad);margin:.4em 0 0
 }
 
 /* ---------- Routeur & thème ---------- */
+document.title = CONFIG.title;
 const VIEWS = { home: viewHome, cours: viewCours, fiche: viewFiche, articles: viewArticles, cartes: viewCartes, quiz: viewQuiz, cas: viewCas, pieges: viewPieges, examen: viewExamen };
 function route() {
   if (cleanup) { cleanup(); cleanup = null; }
