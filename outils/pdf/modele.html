@@ -42,6 +42,9 @@ ol.steps b { color: #1d1b2e; }
 .card ul { margin: 4px 0 0; padding-left: 18px; }
 .card li { margin: 3px 0; }
 .say { font-style: italic; color: #4b1fa8; }
+.tag { display: inline-block; background: #ffb020; color: #1d1b2e; font-weight: 800; font-size: 9.5pt; border-radius: 999px; padding: 2px 11px; margin-bottom: 6px; }
+.tag.etu { background: #4b1fa8; color: #fff; }
+.prompt.etu { font-size: 8.2pt; line-height: 1.32; padding: 9px 13px; }
 .foot { margin-top: 10px; font-size: 8.5pt; color: #8a86a0; text-align: center; }
 </style>
 </head>
@@ -49,39 +52,47 @@ ol.steps b { color: #1d1b2e; }
 
 <section class="page">
   <h1>Crée ton appli de révision avec une IA</h1>
-  <p class="sub">Gratuit · aucune connaissance en informatique · environ 10 minutes</p>
+  <p class="sub">Pour les étudiants — avec une version simplifiée pour les collégiens (page 3)<br>Gratuit · aucune connaissance en informatique · environ 10 minutes</p>
 
   <div class="principe">
     <h2 style="margin-bottom:2px">Le principe : tu envoies 2 choses à une IA, elle fait le reste</h2>
     <div class="flow">
-      <div class="b"><div class="n">1</div><b>Le prompt</b><span>le texte de la page 2, déjà écrit pour toi</span></div>
+      <div class="b"><div class="n">1</div><b>Le prompt</b><span>déjà écrit pour toi : page 2 (étudiants) ou page 3 (collégiens)</span></div>
       <div class="op">+</div>
-      <div class="b"><div class="n">2</div><b>Ton cours en pièces jointes</b><span>photos du cahier, fiches, polycopiés, exercices… tout ce que tu as</span></div>
+      <div class="b"><div class="n">2</div><b>Ton cours en pièces jointes</b><span>notes, photos du cahier, support du prof, polycopiés, annales… tout ce que tu as</span></div>
       <div class="op">→</div>
-      <div class="b res"><div class="n">✓</div><b>Ton appli de révision</b><span>cours au propre, quiz, flashcards, exercices corrigés, contrôle blanc noté</span></div>
+      <div class="b res"><div class="n">✓</div><b>Ton appli de révision</b><span>cours vérifié, fiche, flashcards, QCM, exercices corrigés, examen blanc noté</span></div>
     </div>
     <p class="big">Tu n'as rien à trier ni à réécrire : tu envoies tout ce que tu as, l'IA se charge du reste.</p>
   </div>
 
-  <div class="def"><b>Un « prompt », c'est quoi ?</b> C'est le message que tu écris à une IA pour lui dire ce que tu veux. Celui de la page 2 est déjà prêt : tu n'as qu'à le copier-coller.</div>
+  <div class="def"><b>Un « prompt », c'est quoi ?</b> C'est le message que tu écris à une IA pour lui dire ce que tu veux. Ceux des pages 2 et 3 sont déjà prêts : tu n'as qu'à copier-coller celui qui te correspond. Tu l'envoies <b>avec ton cours en pièces jointes</b>, dans n'importe quelle IA.</div>
 
   <h2 style="margin-top:14px">Étape par étape</h2>
   <ol class="steps">
-    <li><b>Rassemble ton cours.</b> Prends en photo les pages de ton cahier sur le chapitre du contrôle (bien droites, bien éclairées, une page par photo). Ajoute tes fiches, tes polycopiés, tes exercices, le PDF du prof si tu l'as. <b>Tout ce que tu as sur ce cours.</b></li>
+    <li><b>Rassemble ton cours.</b> Tes notes (fichier, export Notion ou Word, photos), le support et le plan du prof, les polycopiés, les exercices, les annales. Pour des pages manuscrites : une photo par page, bien droite et bien éclairée. <b>Tout ce que tu as sur ce cours</b> : pas besoin de trier.</li>
     <li><b>Ouvre une IA</b> : ChatGPT, Gemini, Le Chat (Mistral), Copilot, Claude…</li>
     <li><b>Ajoute ton cours en pièces jointes</b> avec le bouton trombone 📎 ou « + » à côté de la zone de message.</li>
-    <li><b>Copie-colle le prompt de la page 2</b> dans la zone de message. Remplis les deux lignes surlignées en jaune (ta classe, ton contrôle). Pas le temps ? Laisse-les telles quelles : l'IA devinera grâce à ton cours.</li>
-    <li><b>Envoie</b> et attends quelques minutes : l'IA lit ton cours, le vérifie, puis fabrique ton appli.</li>
-    <li><b>Récupère ton appli.</b> Si l'IA te donne un fichier à télécharger, télécharge-le. Si elle te donne du code : copie-le en entier dans le Bloc-notes (Windows) ou TextEdit (Mac, menu Format › Convertir au format texte), puis enregistre-le sous le nom <b>revision.html</b> (sous Windows, choisis « Tous les fichiers » dans « Type »).</li>
+    <li><b>Copie-colle le prompt</b> dans la zone de message : <b>page 2 si tu es étudiant</b>, <b>page 3 si tu es au collège</b>. Remplace ce qui est surligné en jaune par tes infos (matière, prof, date de l'examen…). Pas le temps ? Laisse-le tel quel : l'IA devinera grâce à ton cours.</li>
+    <li><b>Envoie</b> et attends quelques minutes : l'IA lit ton cours, le vérifie, te signale les erreurs de tes notes, puis fabrique ton appli.</li>
+    <li><b>Récupère ton appli.</b> Si l'IA te donne un fichier à télécharger, télécharge-le. Si elle te donne du code : copie-le en entier dans le Bloc-notes (Windows) ou TextEdit (Mac, menu Format › Convertir au format texte), puis enregistre-le sous un nom qui finit par <b>.html</b>, par exemple <b>revision.html</b> (sous Windows, choisis « Tous les fichiers » dans « Type »).</li>
     <li><b>Double-clique sur le fichier</b> : ton appli s'ouvre dans ton navigateur. Elle se souvient de tes progrès.</li>
   </ol>
   <p class="note" style="margin-top:8px">💡 Fais-le sur un ordinateur : sur téléphone, ouvrir le fichier est souvent compliqué. Certaines IA affichent aussi un « aperçu » de l'appli directement dans la conversation.</p>
 </section>
 
 <section class="page">
+  <span class="tag etu">VERSION ÉTUDIANT · lycée, BUT, BTS, licence, master</span>
   <h2>Le prompt à copier-coller</h2>
-  <p class="note" style="margin-top:0">Copie tout le texte du cadre, colle-le dans l'IA <b>avec ton cours en pièces jointes</b>, remplis les zones jaunes (ou laisse-les), puis envoie.<br>Plus facile à copier depuis ce lien : <b>{{LIEN}}</b></p>
-  <div class="prompt">{{PROMPT}}</div>
+  <p class="note" style="margin-top:0">Copie tout le cadre, colle-le dans l'IA <b>avec ton cours en pièces jointes</b>, remplace les zones jaunes par tes infos, puis envoie.<br>Plus facile à copier depuis ce lien : <b>{{LIEN_ETU}}</b></p>
+  <div class="prompt etu">{{PROMPT_ETU}}</div>
+</section>
+
+<section class="page">
+  <span class="tag">VERSION COLLÈGE · de la 6e à la 3e</span>
+  <h2>Le prompt à copier-coller, en plus simple</h2>
+  <p class="note" style="margin-top:0">Pour les collégiens : même principe, consignes plus simples. Copie tout le cadre, colle-le dans l'IA <b>avec les photos de ton cahier et tout ce que tu as sur le chapitre en pièces jointes</b>, remplis les deux zones jaunes (ou laisse-les), puis envoie.<br>Plus facile à copier depuis ce lien : <b>{{LIEN_COL}}</b></p>
+  <div class="prompt">{{PROMPT_COL}}</div>
 </section>
 
 <section class="page">
@@ -93,7 +104,7 @@ ol.steps b { color: #1d1b2e; }
       <li><b>Le code s'arrête au milieu</b> → <span class="say">« Continue exactement où tu t'es arrêté. »</span> Si ça recommence : <span class="say">« Refais une appli plus courte mais complète. »</span></li>
       <li><b>L'IA te pose des questions</b> → réponds-lui, puis écris <span class="say">« Maintenant, fabrique l'appli. »</span></li>
       <li><b>Il manque une partie du cours</b> → <span class="say">« Tu as oublié [la partie]. Ajoute-la et redonne-moi le fichier complet. »</span></li>
-      <li><b>Les questions sont trop faciles</b> → <span class="say">« Rends le quiz et le contrôle blanc plus difficiles, avec plus de pièges. »</span></li>
+      <li><b>Les questions sont trop faciles</b> → <span class="say">« Rends les QCM et l'examen blanc plus difficiles, avec plus de pièges. »</span></li>
     </ul>
   </div>
 
@@ -101,11 +112,11 @@ ol.steps b { color: #1d1b2e; }
   <div class="card ok">
     <ul>
       <li><b>Commence par le quiz</b>, avant de relire : te tromper d'abord t'aide à mieux retenir ensuite.</li>
-      <li>Lis ensuite le cours, surtout les encadrés <b>« Attention, piège »</b> et <b>« Erreur dans tes notes »</b>.</li>
+      <li>Lis ensuite le cours, surtout les encadrés <b>« Piège »</b> et <b>« Tes notes ≠ la source »</b> (au collège : « Erreur dans tes notes »).</li>
       <li>Fais les flashcards <b>à voix haute</b>, avant de retourner la carte.</li>
       <li>Refais <b>« Mes erreurs »</b> jusqu'à ce qu'il n'en reste plus aucune.</li>
       <li>Fais les exercices <b>sur une feuille</b>, puis regarde la correction.</li>
-      <li>Passe le <b>contrôle blanc</b> la veille, et refais tes erreurs le matin du contrôle.</li>
+      <li>Passe l'<b>examen blanc</b> la veille, et refais tes erreurs le matin de l'épreuve.</li>
       <li>Révise plusieurs petits moments plutôt qu'une seule fois longtemps, et <b>dors</b> : c'est pendant le sommeil que ta mémoire range ce que tu as appris.</li>
     </ul>
   </div>
@@ -114,8 +125,8 @@ ol.steps b { color: #1d1b2e; }
   <div class="card warn">
     <ul>
       <li><b>L'IA peut se tromper.</b> Elle te signale les erreurs qu'elle trouve dans tes notes et les points dont elle n'est pas sûre : lis ces passages. En cas de doute, <b>c'est ton prof qui a raison</b>.</li>
-      <li><b>Âge minimum :</b> beaucoup d'IA en demandent un (souvent 13 ans, parfois 18 ans). Vérifie, ou fais-le avec un parent.</li>
-      <li><b>N'envoie pas d'informations personnelles</b> : ton nom complet, ton adresse, des photos de toi ou de tes camarades. Envoie seulement ton cours.</li>
+      <li><b>Âge minimum :</b> beaucoup d'IA en demandent un (souvent 13 ans, parfois 18 ans). Collégiens : vérifiez, ou faites-le avec un parent.</li>
+      <li><b>N'envoie pas d'informations personnelles</b> : ton nom complet, ton adresse, des photos de toi ou d'autres personnes. Envoie seulement ton cours.</li>
       <li><b>L'appli ne révise pas à ta place.</b> Elle t'aide à t'entraîner : c'est en répondant aux questions que tu apprends.</li>
     </ul>
   </div>
