@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D'Adam à Jésus-Christ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre et studieux, un registre qu'on consulte.
+   IDEA: le « registre généalogique » des Chroniques, une lignée qu'on suit du doigt.
+   PICTURE: l'arbre lui-même, en haut, lignes de parenté tracées, lignées simples condensées en une ligne.
+   COLOUR and TYPE: bleu lapis dominant, blanc, accent grenade ; Alegreya + Alegreya Sans.
+   LAYOUT: bandeau lapis avec titre et recherche, accès rapides, arbre ; fiche de la personne à droite (bas d'écran sur mobile). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--ink:light-dark(#121a33,#e9edf8);--mute:light-dark(#56607a,#a5aec6);--lapis:light-dark(#1d3b8b,#1a2f6e);--lapis2:light-dark(#e8edf9,#16224a);--line:light-dark(#9fb1dc,#3f538f);--acc:light-dark(#c8323c,#ff6b72);--card:light-dark(#f6f8fd,#111c3d);--gold:light-dark(#9a6a00,#f2c14e);--goldbg:light-dark(#fbf3df,#2a2410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+header{background:var(--lapis);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 22px}
+h1{font:800 clamp(30px,5vw,46px)/1.05 Alegreya,serif;margin:0 0 8px;text-wrap:balance}
+.sub{margin:0 0 18px;color:#d5def5;max-width:60ch}
+.srch{position:relative;max-width:560px}
+.srch input{width:100%;font-size:17px;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#121a33}
+#res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--bg);color:var(--ink);border-radius:10px;box-shadow:0 10px 30px #0005;max-height:60vh;overflow:auto;display:none}
+#res.on{display:block}
+#res button{display:block;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid var(--lapis2);min-height:44px}
+#res button:hover,#res button:focus{background:var(--lapis2)}
+#res small{display:block;color:var(--mute);font-size:13px}
+#res .none{padding:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{background:#ffffff1f;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:500}
+.chips button:hover{background:#ffffff38}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;padding:18px max(5vw,16px) 40px;max-width:1240px;margin:auto}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 340px}}
+.crumb{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:2px;align-items:center;font-size:14px;color:var(--mute);padding-bottom:6px;scrollbar-width:thin}
+.crumb button{white-space:nowrap;padding:8px 6px;min-height:40px;color:var(--lapis);font-weight:500}
+:root[data-theme=dark] .crumb button{color:#b9c8f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .crumb button{color:#b9c8f5}}
+.crumb>*{flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.legend b{font-weight:500;color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tools button{border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:40px;font-size:15px}
+.tw{overflow-x:auto;padding-bottom:8px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:20px;margin-left:14px}
+.tree li{position:relative}
+.tree ul>li::before{content:"";position:absolute;left:-20px;top:21px;width:16px;border-top:1.5px solid var(--line)}
+.tree ul>li::after{content:"";position:absolute;left:-20px;top:0;bottom:0;border-left:1.5px solid var(--line)}
+.tree ul>li:last-child::after{bottom:auto;height:22px}
+.tree li.unc::before{border-top-style:dashed;border-top-color:var(--acc)}
+.row{display:flex;align-items:flex-start;gap:4px;padding:1px 0}
+.tg{flex:none;width:30px;height:30px;margin-top:6px;border-radius:7px;background:var(--lapis);color:#fff;font-weight:700;line-height:30px}
+.tg[aria-expanded=true]{background:var(--lapis2);color:var(--ink);border:1px solid var(--line)}
+.tg0{flex:none;width:30px;height:30px;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.tg0::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;row-gap:0}
+.sep{color:var(--line);padding:0 1px}
+.nm{padding:8px 5px;min-height:42px;border-radius:6px;text-align:left}
+.nm:hover{background:var(--lapis2)}
+.nm.on{background:var(--acc);color:#fff}
+.nm i{font-style:italic;color:var(--mute);font-size:13px}
+.nm.on i{color:#fff}
+.nm sup{color:var(--acc);font-weight:700;margin-left:1px}
+.nm.on sup{color:#fff}
+.nm.g{font-weight:700;font-style:italic;color:var(--lapis)}
+:root[data-theme=dark] .nm.g{color:#b9c8f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nm.g{color:#b9c8f5}}
+.nm.p{color:var(--mute)}
+.nm.cl{font-weight:700;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.nm.cl2{color:var(--gold);text-decoration:underline dotted;text-underline-offset:4px}
+.nm.on.cl,.nm.on.cl2{color:#fff}
+.nm.jx{font:800 22px/1.1 Alegreya,serif;padding:8px 10px;background:var(--goldbg)}
+.nm.jx.on{background:var(--acc)}
+.tree li.cl::before{border-top:2.5px solid var(--gold)}
+.christ{background:var(--goldbg);padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.christ>div{max-width:1240px;margin:auto}
+.christ h2{font:800 clamp(26px,4vw,38px)/1.1 Alegreya,serif;margin:0 0 6px;color:var(--ink)}
+.christ .lead{margin:0 0 16px;color:var(--mute);max-width:65ch}
+.christ details{margin:0 0 18px}
+.christ summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:40px;display:flex;align-items:center}
+.blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.blocks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.blk{background:var(--bg);border-radius:12px;padding:14px 14px 10px;border:1px solid light-dark(#ecdcb2,#4a3d18)}
+.blk h3{font:700 15px/1.3 "Alegreya Sans",sans-serif;margin:0 0 6px;color:var(--gold)}
+.blk h3 small{color:var(--mute);font-weight:400}
+.ln{display:flex;flex-wrap:wrap;align-items:center}
+.ln button{padding:6px 4px;min-height:38px;border-radius:6px;text-align:left}
+.ln button:hover{background:var(--goldbg)}
+.ln button small{display:block;font-size:12px;color:var(--mute);line-height:1}
+.ln em{font-size:13px;color:var(--mute);padding:0 2px}
+.ln .sep{color:var(--gold)}
+.jc{margin-top:16px;background:var(--lapis);color:#fff;border-radius:14px;padding:clamp(18px,3vw,28px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.jc p{margin:0}
+.jc .nmj{font:800 clamp(30px,5vw,46px)/1.05 Alegreya,serif;color:light-dark(#ffd36b,#f2c14e)}
+.jc .q{color:#d5def5;max-width:60ch}
+.jc button{background:#fff;color:#1d3b8b;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700}
+.fn{font-size:13px;color:var(--mute);margin:12px 0 0}
+.mt{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px;line-height:16px}
+.nm.on .mt{background:#fff;color:var(--acc)}
+.cnt{font-size:13px;color:var(--mute);padding:0 2px 0 4px;white-space:nowrap}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 6px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+aside{align-self:start}
+@media(min-width:900px){aside{position:sticky;top:16px}}
+#det{background:var(--card);border:1px solid var(--lapis2);border-radius:14px;padding:18px}
+#det h2{font:800 30px/1.1 Alegreya,serif;margin:0 0 4px}
+#det .rel{color:var(--mute);margin:0 0 12px}
+#det .rel button,#det .kids button,#det .lnk{color:var(--lapis);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+:root[data-theme=dark] #det .rel button,:root[data-theme=dark] #det .kids button,:root[data-theme=dark] #det .lnk{color:#b9c8f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #det .rel button,:root:not([data-theme=light]) #det .kids button,:root:not([data-theme=light]) #det .lnk{color:#b9c8f5}}
+#det h3{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 4px}
+#det ul{margin:0;padding-left:18px}
+#det li{margin:3px 0}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.refs span{background:var(--lapis2);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.kids{display:flex;flex-wrap:wrap;gap:2px 12px}
+.unc-t{color:var(--acc);font-weight:500}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.act button{background:var(--lapis);color:#fff;border-radius:8px;padding:9px 14px;min-height:44px;font-weight:500}
+.act .x{background:none;color:var(--ink);border:1px solid var(--line)}
+.hint{color:var(--mute);margin:0}
+@media(max-width:600px){
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1 * max(5vw,16px));padding-right:16px;scrollbar-width:none}.chips button{flex:none}
+ .sub{font-size:15px;margin-bottom:14px}header{padding-bottom:16px}
+ .legend{font-size:12.5px;gap:2px 12px}
+}
+@media(max-width:899px){
+ aside{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 8px 8px;display:none}
+ aside.on{display:block}
+ #det{max-height:52vh;overflow:auto;box-shadow:0 -8px 30px #0004;border-radius:14px}
+ main{padding-bottom:56vh}
+ .tree ul{padding-left:16px;margin-left:12px}
+ .tree ul>li::before{left:-16px;width:12px}.tree ul>li::after{left:-16px}
+}
+.seg{display:inline-flex;border:1.5px solid var(--lapis);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.seg button{padding:9px 16px;min-height:44px;font-weight:700;color:var(--lapis)}
+.seg button[aria-pressed=true]{background:var(--lapis);color:#fff}
+.hint2{font-size:14px;color:var(--mute);margin:0 0 8px}
+.ct{width:max-content;min-width:100%;padding:6px 10px 30px}
+.ct ul{display:flex;justify-content:center;margin:0;padding:18px 0 0;position:relative;list-style:none}
+.ct>ul{padding-top:0}
+.ct li{position:relative;padding:18px 4px 0;display:flex;flex-direction:column;align-items:center}
+.ct li::before,.ct li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--line)}
+.ct li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.ct li:only-child::before{display:none}
+.ct li:only-child::after{border-top:0}
+.ct li:first-child::before,.ct li:last-child::after{border-top:0}
+.ct li:first-child:not(:only-child)::after{border-radius:8px 0 0 0}
+.ct li:last-child:not(:only-child)::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.ct>ul>li{padding-top:0}.ct>ul>li::before,.ct>ul>li::after{display:none}
+.ct ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--line)}
+.ct ul.g::before,.ct li.cl::after{border-left-color:var(--gold)!important;border-left-width:3px!important}
+.ct li.cl:last-child:not(:only-child)::before{border-right-color:var(--gold)}
+.bx{display:flex;flex-direction:column;align-items:stretch;min-width:84px;max-width:150px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 1px 0 var(--lapis2)}
+.bn{padding:7px 9px;min-height:40px;font-size:15px;line-height:1.2;text-align:center;border-radius:9px}
+.bn:hover{background:var(--lapis2)}
+.bn,.nm{scroll-margin-top:120px}
+.bn small{display:block;font-size:12px;color:var(--mute);font-style:italic}
+.bn i{font-size:12px;color:var(--mute)}
+.bt{font-size:12.5px;border-top:1px solid var(--lapis2);padding:4px 6px;min-height:30px;color:var(--lapis);font-weight:700}
+.bt:hover{background:var(--lapis2)}
+.bx.cl{border:2px solid var(--gold);background:var(--goldbg)}
+.bx.cl .bn{color:var(--gold);font-weight:800}
+.bx.cl2{border:2px dashed var(--gold)}
+.bx.cl2 .bn{color:var(--gold)}
+.bx.g{border-style:dashed}.bx.g .bn{font-style:italic;font-weight:700;color:var(--lapis)}
+.bx.unc{border-style:dashed;border-color:var(--acc)}
+.bx.p .bn{color:var(--mute)}
+.bx.on{outline:3px solid var(--acc);outline-offset:2px}
+.bx.jx{border-width:3px;min-width:150px;max-width:220px}
+.bx.jx .bn{font:800 26px/1.1 Alegreya,serif;padding:12px 14px}
+.bx.jx .bn small{font:italic 400 14px "Alegreya Sans",sans-serif;margin-top:4px}
+:root[data-theme=dark] .bt,:root[data-theme=dark] .bx.g .bn{color:#b9c8f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bt,:root:not([data-theme=light]) .bx.g .bn{color:#b9c8f5}}
+footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+ <h1>D'Adam à Jésus-Christ</h1>
+ <p class="sub" id="stats">Toutes les personnes citées dans les tables généalogiques, d'Adam aux habitants de Jérusalem après l'exil. Texte : Bible J.N. Darby.</p>
+ <div class="srch">
+  <input id="q" type="search" placeholder="Chercher un nom : Boaz, Pharès, Zorobabel…" autocomplete="off" aria-label="Chercher un nom">
+  <div id="res" role="listbox"></div>
+ </div>
+ <div class="chips" id="chips"></div>
+</header>
+<section class="christ" aria-labelledby="ct"><div>
+ <h2 id="ct">La lignée du Christ selon Matthieu 1</h2>
+ <p class="lead">« Généalogie de Jésus-Christ, fils de David, fils d'Abraham » (Mt 1:1). Les noms suivent Matthieu (Segond 1910) ; le nom de 1 Chroniques (Darby) figure en dessous quand il diffère. Touche un nom pour le retrouver dans l'arbre.</p>
+ <details><summary>En amont : d'Adam à Abraham, selon 1 Chroniques 1</summary><div class="ln" id="pre"></div></details>
+ <div class="blocks" id="blocks"></div>
+ <div class="jc"><div><p class="nmj">Jésus, qui est appelé Christ</p><p class="q">« Jacob engendra Joseph, l'époux de Marie, de laquelle est né Jésus, qui est appelé Christ » (Mt 1:16).</p></div><button id="jgo">Voir dans l'arbre</button></div>
+ <p class="fn">Matthieu annonce trois fois quatorze générations (Mt 1:17). Sa liste passe de Joram à Ozias sans Achazia, Joas et Amatsia, et de Josias à Jéchonias sans Jehoïakim (1 Ch 3:11-16) : ces maillons sont soulignés en pointillé dans l'arbre. La troisième période compte 13 noms de Salathiel à Jésus ; ce décompte reçoit plusieurs explications chez les commentateurs.</p>
+</div></section>
+<main>
+ <section>
+  <nav class="crumb" id="crumb" aria-label="Ascendance"></nav>
+  <div class="legend"><span><b>+</b> afficher les enfants</span><span><b>›</b> lignée de père en fils</span><span><b>f.</b> femme</span><span><b style="color:var(--acc)">?</b> rattachement incertain</span><span><b><i>italique gras</i></b> groupe sans filiation précise</span><span><b style="color:var(--gold)">doré</b> lignée du Christ selon Matthieu, nom de Matthieu entre parenthèses (pointillé : maillon non cité par Matthieu)</span><span><b class="mt">Mt</b> autre nom cité par Matthieu</span><span>le nombre indique la descendance citée</span></div>
+  <div class="seg" role="group" aria-label="Affichage"><button id="vA" aria-pressed="true">Arbre classique</button><button id="vL" aria-pressed="false">Liste détaillée</button></div>
+  <div class="tools"><button id="up">Remonter d'un niveau</button><button id="all">Tout déplier ici</button><button id="fold">Tout replier</button></div>
+  <p class="hint2" id="hint2">Chaque case est une personne ; touche un nom pour sa fiche, et « + » sous une case pour afficher ses enfants. Faire glisser de côté si l'arbre déborde.</p>
+  <div class="tw" id="tw"><ul class="tree" id="tree"></ul><div class="ct" id="cvis"></div></div>
+ </section>
+ <aside id="side"><div id="det"><p class="hint">Touche un nom pour voir sa fiche : parents, épouses, enfants, versets.</p></div></aside>
+</main>
+<footer id="foot">Sources : 1 Chroniques 1 à 9 et 23 à 26, Bible J.N. Darby en français ; Matthieu 1:1-17, Louis Segond 1910 (textes du domaine public). Pour la lignée du Christ, l'arbre suit Matthieu : Zorobabel y est fils de Salathiel (Mt 1:12), alors que 1 Ch 3:19 le dit fils de Pedaïa ; les générations que Matthieu omet sont conservées d'après 1 Chroniques et marquées en pointillé. La numérotation des versets suit Darby : 5:27-41 correspond à 6:1-15 dans la Segond. Les rattachements marqués « ? » suivent le texte quand il est elliptique ; la fiche explique chaque cas.</footer>
+<script>
+{
+const D=[["Adam", "", -1, ["1:1-4 donne la liste sans le mot « fils » ; filiation selon la lecture habituelle (cf. Genèse 5)"], ["1:1", "1:1-4"], [], []],
+["Seth", "", 0, [], ["1:1-4"], [], []],
+["Énosh", "", 1, [], ["1:1-4"], [], []],
+["Kénan", "", 2, [], ["1:1-4"], [], []],
+["Mahalaleël", "", 3, [], ["1:1-4"], [], []],
+["Jéred", "", 4, [], ["1:1-4"], [], []],
+["Hénoc", "", 5, [], ["1:1-4"], [], []],
+["Methushélah", "", 6, [], ["1:1-4"], [], []],
+["Lémec", "", 7, [], ["1:1-4"], [], []],
+["Noé", "", 8, [], ["1:1-4", "1:4"], [], []],
+["Sem", "", 9, [], ["1:4", "1:17", "1:24"], [], []],
+["Cham", "", 9, [], ["1:4", "1:8"], [], []],
+["Japheth", "", 9, [], ["1:4", "1:5"], [], []],
+["Gomer", "", 12, [], ["1:5", "1:6"], [], []],
+["Magog", "", 12, [], ["1:5"], [], []],
+["Madaï", "", 12, [], ["1:5"], [], []],
+["Javan", "", 12, [], ["1:5", "1:7"], [], []],
+["Tubal", "", 12, [], ["1:5"], [], []],
+["Méshec", "", 12, [], ["1:5"], [], []],
+["Tiras", "", 12, [], ["1:5"], [], []],
+["Ashkenaz", "", 13, [], ["1:6"], [], []],
+["Diphath", "", 13, [], ["1:6"], [], []],
+["Togarma", "", 13, [], ["1:6"], [], []],
+["Élisha", "", 16, [], ["1:7"], [], []],
+["Tarsis", "", 16, [], ["1:7"], [], []],
+["Kittim", "", 16, [], ["1:7"], [], []],
+["Rodanim", "", 16, [], ["1:7"], [], []],
+["Cush", "", 11, [], ["1:8", "1:9", "1:10"], [], []],
+["Mitsraïm", "", 11, [], ["1:8", "1:11-12"], [], []],
+["Puth", "", 11, [], ["1:8"], [], []],
+["Canaan", "", 11, [], ["1:8", "1:13-16"], [], []],
+["Seba", "", 27, [], ["1:9"], [], []],
+["Havila", "", 27, [], ["1:9"], [], []],
+["Sabta", "", 27, [], ["1:9"], [], []],
+["Rahma", "", 27, [], ["1:9"], [], []],
+["Sabteca", "", 27, [], ["1:9"], [], []],
+["Sheba", "", 34, [], ["1:9"], [], []],
+["Dedan", "", 34, [], ["1:9"], [], []],
+["Nimrod", "", 27, ["commença à être puissant sur la terre"], ["1:10"], [], []],
+["Ludim", "p", 28, [], ["1:11-12"], [], []],
+["Anamim", "p", 28, [], ["1:11-12"], [], []],
+["Lehabim", "p", 28, [], ["1:11-12"], [], []],
+["Naphtukhim", "p", 28, [], ["1:11-12"], [], []],
+["Pathrusim", "p", 28, [], ["1:11-12"], [], []],
+["Caslukhim", "p", 28, ["d'où sont sortis les Philistins"], ["1:11-12"], [], []],
+["Caphtorim", "p", 28, [], ["1:11-12"], [], []],
+["Sidon", "", 30, ["premier-né"], ["1:13-16"], [], []],
+["Heth", "", 30, [], ["1:13-16"], [], []],
+["le Jébusien", "p", 30, [], ["1:13-16"], [], []],
+["l'Amoréen", "p", 30, [], ["1:13-16"], [], []],
+["le Guirgasien", "p", 30, [], ["1:13-16"], [], []],
+["le Hévien", "p", 30, [], ["1:13-16"], [], []],
+["l'Arkien", "p", 30, [], ["1:13-16"], [], []],
+["le Sinien", "p", 30, [], ["1:13-16"], [], []],
+["l'Arvadien", "p", 30, [], ["1:13-16"], [], []],
+["le Tsemarien", "p", 30, [], ["1:13-16"], [], []],
+["le Hamathien", "p", 30, [], ["1:13-16"], [], []],
+["Élam", "", 10, [], ["1:17"], [], []],
+["Assur", "", 10, [], ["1:17"], [], []],
+["Arpacshad", "", 10, [], ["1:17", "1:24", "1:18"], [], []],
+["Lud", "", 10, [], ["1:17"], [], []],
+["Aram", "", 10, [], ["1:17"], [], []],
+["Uts", "", 10, [], ["1:17"], [], []],
+["Hul", "", 10, [], ["1:17"], [], []],
+["Guéther", "", 10, [], ["1:17"], [], []],
+["Méshec", "", 10, [], ["1:17"], [], []],
+["Shélakh", "", 59, [], ["1:18", "1:24-25"], [], []],
+["Héber", "", 66, [], ["1:18", "1:24-25", "1:19"], [], []],
+["Péleg", "", 67, ["« car en ses jours la terre fut partagée »"], ["1:19", "1:25-27"], [], []],
+["Joktan", "", 67, [], ["1:19", "1:20-23"], [], []],
+["Almodad", "", 69, [], ["1:20-23"], [], []],
+["Shéleph", "", 69, [], ["1:20-23"], [], []],
+["Hatsarmaveth", "", 69, [], ["1:20-23"], [], []],
+["Jérakh", "", 69, [], ["1:20-23"], [], []],
+["Hadoram", "", 69, [], ["1:20-23"], [], []],
+["Uzal", "", 69, [], ["1:20-23"], [], []],
+["Dikla", "", 69, [], ["1:20-23"], [], []],
+["Ébal", "", 69, [], ["1:20-23"], [], []],
+["Abimaël", "", 69, [], ["1:20-23"], [], []],
+["Sheba", "", 69, [], ["1:20-23"], [], []],
+["Ophir", "", 69, [], ["1:20-23"], [], []],
+["Havila", "", 69, [], ["1:20-23"], [], []],
+["Jobab", "", 69, [], ["1:20-23"], [], []],
+["Rehu", "", 68, [], ["1:25-27"], [], []],
+["Serug", "", 83, [], ["1:25-27"], [], []],
+["Nakhor", "", 84, [], ["1:25-27"], [], []],
+["Térakh", "", 85, [], ["1:25-27"], [], []],
+["Abraham", "", 86, ["« Abram, qui est Abraham »"], ["1:25-27", "1:28", "1:32", "1:34", "Mt_1:1-2"], [["Ketura", "concubine d'Abraham", ["1:32"]]], [["Abraham", ["Mt_1:1-2"]]]],
+["Isaac", "", 87, [], ["1:28", "1:34", "Mt_1:2"], [], [["Isaac", ["Mt_1:2"]]]],
+["Ismaël", "", 87, [], ["1:28", "1:29-31"], [], []],
+["Nebaïoth", "", 89, ["premier-né"], ["1:29-31"], [], []],
+["Kédar", "", 89, [], ["1:29-31"], [], []],
+["Adbeël", "", 89, [], ["1:29-31"], [], []],
+["Mibsam", "", 89, [], ["1:29-31"], [], []],
+["Mishma", "", 89, [], ["1:29-31"], [], []],
+["Duma", "", 89, [], ["1:29-31"], [], []],
+["Massa", "", 89, [], ["1:29-31"], [], []],
+["Hadad", "", 89, [], ["1:29-31"], [], []],
+["Théma", "", 89, [], ["1:29-31"], [], []],
+["Jetur", "", 89, [], ["1:29-31"], [], []],
+["Naphish", "", 89, [], ["1:29-31"], [], []],
+["Kedma", "", 89, [], ["1:29-31"], [], []],
+["Zimran", "", 87, ["mère : Ketura"], ["1:32"], [], []],
+["Jokshan", "", 87, ["mère : Ketura"], ["1:32"], [], []],
+["Medan", "", 87, ["mère : Ketura"], ["1:32"], [], []],
+["Madian", "", 87, ["mère : Ketura"], ["1:32", "1:33"], [], []],
+["Jishbak", "", 87, ["mère : Ketura"], ["1:32"], [], []],
+["Shuakh", "", 87, ["mère : Ketura"], ["1:32"], [], []],
+["Sheba", "", 103, [], ["1:32"], [], []],
+["Dedan", "", 103, [], ["1:32"], [], []],
+["Épha", "", 105, [], ["1:33"], [], []],
+["Épher", "", 105, [], ["1:33"], [], []],
+["Hénoc", "", 105, [], ["1:33"], [], []],
+["Abida", "", 105, [], ["1:33"], [], []],
+["Eldaa", "", 105, [], ["1:33"], [], []],
+["Ésaü", "", 88, [], ["1:34", "1:35", "1:38", "1:43", "1:51"], [], []],
+["Israël", "", 88, [], ["1:34", "2:1-2", "Mt_1:2"], [], [["Jacob", ["Mt_1:2"]]]],
+["Éliphaz", "", 115, [], ["1:35", "1:36"], [], []],
+["Rehuel", "", 115, [], ["1:35", "1:37"], [], []],
+["Jehush", "", 115, [], ["1:35"], [], []],
+["Jahlam", "", 115, [], ["1:35"], [], []],
+["Coré", "", 115, [], ["1:35"], [], []],
+["Théman", "", 117, [], ["1:36"], [], []],
+["Omar", "", 117, [], ["1:36"], [], []],
+["Tsephi", "", 117, [], ["1:36"], [], []],
+["Gahtam", "", 117, [], ["1:36"], [], []],
+["Kenaz", "", 117, [], ["1:36"], [], []],
+["Thimna", "", 117, ["compté parmi les fils d'Éliphaz en 1:36"], ["1:36"], [], []],
+["Amalek", "", 117, [], ["1:36"], [], []],
+["Nakhath", "", 118, [], ["1:37"], [], []],
+["Zérakh", "", 118, [], ["1:37"], [], []],
+["Shamma", "", 118, [], ["1:37"], [], []],
+["Mizza", "", 118, [], ["1:37"], [], []],
+["Séhir et ses fils", "g", 115, ["lien de parenté avec Ésaü non indiqué : Séhir est le nom de la montagne d'Édom"], ["1:38"], [], []],
+["Séhir", "", 133, [], ["1:38", "1:39"], [], []],
+["Lotan", "", 134, [], ["1:38", "1:39"], [], []],
+["Shobal", "", 134, [], ["1:38", "1:40"], [], []],
+["Tsibhon", "", 134, [], ["1:38", "1:40"], [], []],
+["Ana", "", 134, [], ["1:38"], [], []],
+["Dishon", "", 134, ["« les fils de Dishon » (1:41) sont rattachés ici au Dishon fils de Séhir ; le texte pourrait viser Dishon fils d'Ana"], ["1:38", "1:41"], [], []],
+["Étser", "", 134, [], ["1:38", "1:42"], [], []],
+["Dishan", "", 134, [], ["1:38", "1:42"], [], []],
+["Hori", "", 135, [], ["1:39"], [], []],
+["Homam", "", 135, [], ["1:39"], [], []],
+["Thimna", "f", 134, ["sœur de Lotan"], ["1:39"], [], []],
+["Alian", "", 136, [], ["1:40"], [], []],
+["Manakhath", "", 136, [], ["1:40"], [], []],
+["Ébal", "", 136, [], ["1:40"], [], []],
+["Shephi", "", 136, [], ["1:40"], [], []],
+["Onam", "", 136, [], ["1:40"], [], []],
+["Aïa", "", 137, [], ["1:40"], [], []],
+["Ana", "", 137, [], ["1:40", "1:41"], [], []],
+["Dishon", "?", 151, ["« les fils d'Ana : Dishon » : il peut s'agir d'Ana fils de Séhir ou d'Ana fils de Tsibhon"], ["1:41"], [], []],
+["Hamran", "", 139, [], ["1:41"], [], []],
+["Eshban", "", 139, [], ["1:41"], [], []],
+["Jithran", "", 139, [], ["1:41"], [], []],
+["Keran", "", 139, [], ["1:41"], [], []],
+["Bilhan", "", 140, [], ["1:42"], [], []],
+["Zaavan", "", 140, [], ["1:42"], [], []],
+["Jaakan", "", 140, [], ["1:42"], [], []],
+["Uts", "", 141, [], ["1:42"], [], []],
+["Aran", "", 141, [], ["1:42"], [], []],
+["Rois d'Édom", "g", 115, ["rois qui régnèrent en Édom avant qu'un roi règne sur Israël : succession, pas filiation"], ["1:43", "1:44", "1:45", "1:46", "1:47", "1:48", "1:49", "1:50"], [], []],
+["Béor", "", 162, [], ["1:43"], [], []],
+["Béla", "", 163, ["roi ; sa ville : Dinhaba"], ["1:43"], [], []],
+["Zérakh", "", 162, ["de Botsra"], ["1:44"], [], []],
+["Jobab", "", 165, ["roi après Béla"], ["1:44"], [], []],
+["Husham", "", 162, ["roi ; du pays des Thémanites"], ["1:45"], [], []],
+["Bedad", "", 162, [], ["1:46"], [], []],
+["Hadad", "", 168, ["roi ; frappa Madian dans les champs de Moab ; sa ville : Avith"], ["1:46"], [], []],
+["Samla", "", 162, ["roi ; de Masréka"], ["1:47"], [], []],
+["Saül", "", 162, ["roi ; de Rehoboth sur le fleuve"], ["1:48"], [], []],
+["Acbor", "", 162, [], ["1:49"], [], []],
+["Baal-Hanan", "", 172, ["roi"], ["1:49"], [], []],
+["Hadad", "", 162, ["roi ; sa ville : Pahi"], ["1:50"], [["Mehétabeël", "fille de Matred, fille de Mézahab", ["1:50"]]], []],
+["Chefs d'Édom", "g", 115, ["liste de chefs, sans filiation"], ["1:51", "1:51-54"], [], []],
+["Thimna", "", 175, [], ["1:51-54"], [], []],
+["Alia", "", 175, [], ["1:51-54"], [], []],
+["Jetheth", "", 175, [], ["1:51-54"], [], []],
+["Oholibama", "", 175, [], ["1:51-54"], [], []],
+["Éla", "", 175, [], ["1:51-54"], [], []],
+["Pinon", "", 175, [], ["1:51-54"], [], []],
+["Kenaz", "", 175, [], ["1:51-54"], [], []],
+["Théman", "", 175, [], ["1:51-54"], [], []],
+["Mibtsar", "", 175, [], ["1:51-54"], [], []],
+["Magdiel", "", 175, [], ["1:51-54"], [], []],
+["Iram", "", 175, [], ["1:51-54"], [], []],
+["Ruben", "", 116, ["premier-né d'Israël ; parce qu'il avait profané le lit de son père, son droit de premier-né fut donné aux fils de Joseph (5:1-2)"], ["2:1-2", "5:1", "5:3", "5:4-10"], [], []],
+["Siméon", "", 116, ["villes : Beër-Shéba, Molada, Hatsar-Shual… jusqu'au règne de David (4:28-33)"], ["2:1-2", "4:24", "4:34-38", "4:42"], [], []],
+["Lévi", "", 116, ["David établit des lévites pour la direction du chant dans la maison de l'Éternel (6:16-17)"], ["2:1-2", "5:27", "6:1", "9:14-16", "9:17-32", "23:6", "23:24", "24:6"], [], []],
+["Juda", "", 116, ["« Juda eut la prééminence au milieu de ses frères, et le prince sort de lui » (5:2) ; 4:1 énumère « Pérets, Hetsron, Carmi, Hur et Shobal » comme fils de Juda : c'est une suite de descendants", "Mt 1:2-3 : « Jacob engendra Juda et ses frères ; Juda engendra de Thamar Pharès et Zara »"], ["2:1-2", "2:3", "2:4", "5:2", "2:7", "4:8-20", "9:5", "Mt_1:2-3"], [["la fille de Shua", "la Cananéenne", ["2:3-4"]], ["Tamar", "sa belle-fille", ["2:3-4"]]], [["Juda", ["Mt_1:2-3"]]]],
+["Issacar", "", 116, [], ["2:1-2", "7:1"], [], []],
+["Zabulon", "", 116, [], ["2:1-2"], [], []],
+["Dan", "", 116, [], ["2:1-2"], [], []],
+["Joseph", "", 116, ["le droit d'aînesse de Ruben fut donné aux fils de Joseph (5:1-2) ; Manassé et Éphraïm sont « les fils de Joseph » (7:29)"], ["2:1-2", "7:29", "5:1-2"], [], []],
+["Benjamin", "", 116, [], ["2:1-2", "7:6", "7:12", "8:1-2", "8:6-40", "9:7-9"], [], []],
+["Nephthali", "", 116, ["7:13 appelle ses fils « les fils de Bilha »"], ["2:1-2", "7:13"], [], []],
+["Gad", "", 116, ["les fils de Gad eux-mêmes ne sont pas nommés en 1 Chroniques"], ["2:1-2", "5:11-17"], [], []],
+["Aser", "", 116, [], ["2:1-2", "7:30", "7:38-39"], [], []],
+["Manassé", "", 194, [], ["7:29", "5:23-24", "7:14", "7:19"], [["sa concubine syrienne", "", ["7:14"]]], []],
+["Éphraïm", "", 194, ["mena deuil pour Ézer et Elhad ; ses frères vinrent le consoler (7:22)"], ["7:29", "7:20-21", "7:21-22", "7:23", "7:24"], [], []],
+["Er", "", 190, ["premier-né ; méchant aux yeux de l'Éternel, qui le fit mourir ; mère : la fille de Shua"], ["2:3"], [], []],
+["Onan", "", 190, ["mère : la fille de Shua"], ["2:3"], [], []],
+["Shéla", "", 190, ["mère : la fille de Shua", "descendance (4:21-23) : aussi les familles des ouvriers en byssus de la maison d'Ashbéa et les gens de Cozéba ; potiers et jardiniers au service du roi"], ["2:3", "4:21-22"], [], []],
+["Pérets", "", 190, ["mère : Tamar"], ["2:4", "2:5", "4:1", "9:4", "Mt_1:3"], [], [["Pharès", ["Mt_1:3"]]]],
+["Zérakh", "", 190, ["mère : Tamar"], ["2:4", "2:6", "9:6", "Mt_1:3"], [], [["Zara", ["Mt_1:3"]]]],
+["Hetsron", "", 204, [], ["2:5", "2:9", "2:21", "2:24", "4:1", "Mt_1:3"], [["la fille de Makir", "père de Galaad ; Hetsron avait 60 ans", ["2:21", "2:24"]], ["Abija", "femme de Hetsron", ["2:21", "2:24"]]], [["Esrom", ["Mt_1:3"]]]],
+["Hamul", "", 204, [], ["2:5"], [], []],
+["Zimri", "", 205, [], ["2:6"], [], []],
+["Éthan", "", 205, [], ["2:6", "2:8"], [], []],
+["Héman", "", 205, [], ["2:6"], [], []],
+["Calcol", "", 205, [], ["2:6"], [], []],
+["Dara", "", 205, [], ["2:6"], [], []],
+["Carmi", "?", 190, ["parent direct non précisé en 2:7 ; 4:1 le range parmi les « fils de Juda »"], ["2:7", "4:1"], [], []],
+["Acar", "", 213, ["« qui troubla Israël et qui pécha au sujet de l'exécration »"], ["2:7"], [], []],
+["Azaria", "", 209, [], ["2:8"], [], []],
+["Jerakhmeël", "", 206, ["premier-né"], ["2:9", "2:25", "2:26"], [["Atara", "son autre femme", ["2:26"]]], []],
+["Ram", "", 206, [], ["2:9", "2:10-12", "Mt_1:3-4"], [], [["Aram", ["Mt_1:3-4"]]]],
+["Kelubaï", "", 206, ["appelé Caleb, fils de Hetsron, en 2:18 et 2:42"], ["2:9", "2:18", "2:19", "2:42", "2:46", "2:47", "2:48-49"], [["Azuba", "sa femme ; mourut", ["2:18-19"]], ["Jerioth", "", ["2:18-19"]], ["Éphrath", "", ["2:18-19"]], ["Épha", "concubine", ["2:46", "2:48"]], ["Maaca", "concubine", ["2:46", "2:48"]]], []],
+["Amminadab", "", 217, [], ["2:10-12", "Mt_1:4"], [], [["Aminadab", ["Mt_1:4"]]]],
+["Nakhshon", "", 219, ["prince des fils de Juda"], ["2:10-12", "Mt_1:4"], [], [["Naasson", ["Mt_1:4"]]]],
+["Salma", "", 220, [], ["2:10-12", "Mt_1:4-5"], [["Rahab", "mère de Boaz selon Mt 1:5 ; 1 Chroniques ne la nomme pas", ["Mt_1:5"]]], [["Salmon", ["Mt_1:4-5"]]]],
+["Boaz", "", 221, [], ["2:10-12", "Mt_1:5"], [["Ruth", "mère d'Obed selon Mt 1:5 ; 1 Chroniques ne la nomme pas", ["Mt_1:5"]]], [["Boaz", ["Mt_1:5"]]]],
+["Obed", "", 222, [], ["2:10-12", "Mt_1:5"], [], [["Obed", ["Mt_1:5"]]]],
+["Isaï", "", 223, [], ["2:10-12", "2:13-16", "Mt_1:5-6"], [], [["Isaï", ["Mt_1:5-6"]]]],
+["Éliab", "", 224, ["premier-né"], ["2:13-16"], [], []],
+["Abinadab", "", 224, ["le second"], ["2:13-16"], [], []],
+["Shimha", "", 224, ["le troisième"], ["2:13-16"], [], []],
+["Nethaneël", "", 224, ["le quatrième"], ["2:13-16"], [], []],
+["Raddaï", "", 224, ["le cinquième"], ["2:13-16"], [], []],
+["Otsem", "", 224, ["le sixième"], ["2:13-16"], [], []],
+["David", "", 224, ["le septième", "régna 7 ans et 6 mois à Hébron, puis 33 ans à Jérusalem (3:4) ; eut aussi des fils de concubines, non nommés (3:9) ; établit les chantres et les portiers (6:16, 9:22)", "devenu vieux, établit Salomon roi et distribua les lévites en classes (23:1-6)", "Mt 1:6 : « Le roi David engendra Salomon de la femme d'Urie » ; 1 Ch 3:5 nomme la mère de Salomon Bath-Shua, fille d'Ammiel"], ["2:13-16", "6:16", "9:22", "3:1-3", "3:5", "3:6-8", "3:9", "23:1", "Mt_1:1", "Mt_1:6"], [["Akhinoam", "la Jizreélite", ["3:1-5"]], ["Abigaïl", "la Carmélite", ["3:1-5"]], ["Maaca", "fille de Talmaï, roi de Gueshur", ["3:1-5"]], ["Hagguith", "", ["3:1-5"]], ["Abital", "", ["3:1-5"]], ["Égla", "sa femme", ["3:1-5"]], ["Bath-Shua", "fille d'Ammiel", ["3:1-5"]]], [["David", ["Mt_1:1", "Mt_1:6"]]]],
+["Tseruïa", "f", 224, [], ["2:13-16", "2:16"], [], []],
+["Abigaïl", "f", 224, [], ["2:13-16", "2:17"], [["Jéther", "Ismaélite, père d'Amasa", ["2:17"]]], []],
+["Abishaï", "", 232, [], ["2:16"], [], []],
+["Joab", "", 232, [], ["2:16", "26:28"], [], []],
+["Asçaël", "", 232, [], ["2:16"], [], []],
+["Amasa", "", 233, [], ["2:17"], [], []],
+["Jésher", "", 218, ["mère : Azuba ou Jerioth (le texte est ambigu)"], ["2:18"], [], []],
+["Shobab", "", 218, ["mère : Azuba ou Jerioth"], ["2:18"], [], []],
+["Ardon", "", 218, ["mère : Azuba ou Jerioth"], ["2:18"], [], []],
+["Hur", "", 218, ["mère : Éphrath ; « premier-né d'Éphratha, père de Bethléhem » (4:4)"], ["2:19", "2:20", "2:50-51", "4:1", "4:4", "4:3"], [], []],
+["Uri", "", 241, [], ["2:20"], [], []],
+["Betsaleël", "", 242, [], ["2:20"], [], []],
+["Segub", "", 206, ["mère : la fille de Makir"], ["2:21", "2:22"], [], []],
+["Jaïr", "", 244, ["eut 23 villes au pays de Galaad", "Gueshur et Aram prirent les bourgs de Jaïr et Kenath, 60 villes (2:23)"], ["2:22"], [], []],
+["Ashkhur", "", 206, ["père de Thekoa ; né après la mort de Hetsron ; mère : Abija"], ["2:24", "4:6", "4:7"], [["Hélea", "", ["4:5"]], ["Naara", "", ["4:5"]]], []],
+["Ram", "", 216, ["premier-né"], ["2:25", "2:27"], [], []],
+["Buna", "", 216, [], ["2:25"], [], []],
+["Oren", "", 216, [], ["2:25"], [], []],
+["Otsem", "", 216, [], ["2:25"], [], []],
+["Akhija", "", 216, ["ou « d'Akhija » : peut-être la mère des précédents (texte ambigu)"], ["2:25"], [], []],
+["Onam", "", 216, ["mère : Atara"], ["2:26", "2:28"], [], []],
+["Maats", "", 247, [], ["2:27"], [], []],
+["Jamin", "", 247, [], ["2:27"], [], []],
+["Éker", "", 247, [], ["2:27"], [], []],
+["Shammaï", "", 252, [], ["2:28"], [], []],
+["Jada", "", 252, [], ["2:28", "2:32"], [], []],
+["Nadab", "", 256, [], ["2:28", "2:30"], [], []],
+["Abishur", "", 256, [], ["2:28", "2:29"], [["Abikhaïl", "", ["2:29"]]], []],
+["Akhban", "", 259, [], ["2:29"], [], []],
+["Molid", "", 259, [], ["2:29"], [], []],
+["Séled", "", 258, ["mourut sans fils"], ["2:30"], [], []],
+["Appaïm", "", 258, [], ["2:30", "2:31"], [], []],
+["Jishi", "", 263, [], ["2:31"], [], []],
+["Shéshan", "", 264, ["2:34 : « Shéshan n'eut point de fils, mais des filles »"], ["2:31", "2:34-35"], [], []],
+["Akhlaï", "", 265, [], ["2:31"], [], []],
+["Jéther", "", 257, ["mourut sans fils"], ["2:32"], [], []],
+["Jonathan", "", 257, [], ["2:32", "2:33"], [], []],
+["Péleth", "", 268, [], ["2:33"], [], []],
+["Zaza", "", 268, [], ["2:33"], [], []],
+["une fille de Shéshan", "f", 265, ["non nommée ; donnée pour femme à Jarkha"], ["2:34-35", "2:35-41"], [["Jarkha", "serviteur égyptien de Shéshan", ["2:34-35"]]], []],
+["Atthaï", "", 271, [], ["2:35-41"], [], []],
+["Nathan", "", 272, [], ["2:35-41"], [], []],
+["Zabad", "", 273, [], ["2:35-41"], [], []],
+["Éphlal", "", 274, [], ["2:35-41"], [], []],
+["Obed", "", 275, [], ["2:35-41"], [], []],
+["Jéhu", "", 276, [], ["2:35-41"], [], []],
+["Azaria", "", 277, [], ["2:35-41"], [], []],
+["Hélets", "", 278, [], ["2:35-41"], [], []],
+["Elhasça", "", 279, [], ["2:35-41"], [], []],
+["Sismaï", "", 280, [], ["2:35-41"], [], []],
+["Shallum", "", 281, [], ["2:35-41"], [], []],
+["Jekamia", "", 282, [], ["2:35-41"], [], []],
+["Élishama", "", 283, [], ["2:35-41"], [], []],
+["Mésha", "", 218, ["premier-né ; père de Ziph"], ["2:42"], [], []],
+["Marésha", "", 218, ["« les fils de Marésha, père de Hébron » : formule elliptique"], ["2:42"], [], []],
+["Hébron", "", 286, [], ["2:42", "2:43"], [], []],
+["Coré", "", 287, [], ["2:43"], [], []],
+["Thappuakh", "", 287, [], ["2:43"], [], []],
+["Rékem", "", 287, [], ["2:43", "2:44"], [], []],
+["Shéma", "", 287, [], ["2:43", "2:44"], [], []],
+["Rakham", "", 291, ["père de Jorkeam"], ["2:44"], [], []],
+["Shammaï", "", 290, [], ["2:44", "2:45"], [], []],
+["Maon", "", 293, ["père de Beth-Tsur"], ["2:45"], [], []],
+["Haran", "", 218, ["mère : Épha"], ["2:46"], [], []],
+["Motsa", "", 218, ["mère : Épha"], ["2:46"], [], []],
+["Gazez", "", 218, ["mère : Épha"], ["2:46"], [], []],
+["Gazez", "", 295, ["« et Haran engendra Gazez »"], ["2:46"], [], []],
+["Jehdaï", "?", 218, ["rattachement non précisé en 2:47"], ["2:47"], [], []],
+["Réguem", "", 299, [], ["2:47"], [], []],
+["Jotham", "", 299, [], ["2:47"], [], []],
+["Guéshan", "", 299, [], ["2:47"], [], []],
+["Péleth", "", 299, [], ["2:47"], [], []],
+["Épha", "", 299, [], ["2:47"], [], []],
+["Shaaph", "", 299, [], ["2:47"], [], []],
+["Shéber", "", 218, ["mère : Maaca"], ["2:48-49"], [], []],
+["Tirkhana", "", 218, ["mère : Maaca"], ["2:48-49"], [], []],
+["Shaaph", "", 218, ["mère : Maaca ; père de Madmanna"], ["2:48-49"], [], []],
+["Sheva", "", 218, ["mère : Maaca ; père de Macbéna et père de Guibha"], ["2:48-49"], [], []],
+["Acsa", "f", 218, ["« la fille de Caleb »"], ["2:48-49"], [], []],
+["Shobal", "", 241, ["père de Kiriath-Jéarim", "familles de Kiriath-Jéarim (2:53) : Jéthriens, Puthiens, Shumathiens, Mishraïens, d'où sont sortis les Tsorhathiens et les Eshtaoliens"], ["2:50-51", "2:52", "4:1", "4:2"], [], []],
+["Salma", "", 241, ["père de Bethléhem", "issus de Salma (2:54-55) : Bethléhem, les Netophathites, Atroth-Beth-Joab, les Hatsi-Manakhthiens, les Tsorhiens, et les familles de scribes de Jahbets (Tirhathiens, Shimhathiens, Sucathiens), c'est-à-dire les Kéniens"], ["2:50-51", "2:55"], [], []],
+["Hareph", "", 241, ["père de Beth-Gader"], ["2:50-51"], [], []],
+["Haroé", "", 311, [], ["2:52"], [], []],
+["Hatsi-Hammenukhoth", "", 311, [], ["2:52"], [], []],
+["Hammath", "?", 312, ["« père de la maison de Récab » ; les Kéniens sont sortis de lui (2:55) ; lien avec Salma non précisé"], ["2:55"], [], []],
+["Amnon", "", 231, ["premier-né ; né à Hébron ; mère : Akhinoam"], ["3:1-3"], [], []],
+["Daniel", "", 231, ["né à Hébron ; mère : Abigaïl"], ["3:1-3"], [], []],
+["Absalom", "", 231, ["né à Hébron ; mère : Maaca"], ["3:1-3"], [], []],
+["Adonija", "", 231, ["né à Hébron ; mère : Hagguith"], ["3:1-3"], [], []],
+["Shephatia", "", 231, ["né à Hébron ; mère : Abital"], ["3:1-3"], [], []],
+["Jithream", "", 231, ["né à Hébron ; mère : Égla"], ["3:1-3"], [], []],
+["Shimha", "", 231, ["né à Jérusalem ; mère : Bath-Shua"], ["3:5"], [], []],
+["Shobab", "", 231, ["né à Jérusalem ; mère : Bath-Shua"], ["3:5"], [], []],
+["Nathan", "", 231, ["né à Jérusalem ; mère : Bath-Shua"], ["3:5"], [], []],
+["Salomon", "", 231, ["né à Jérusalem ; mère : Bath-Shua", "bâtit la maison de l'Éternel à Jérusalem (5:36, 6:17)"], ["3:5", "3:10-14", "23:1", "Mt_1:6-7"], [], [["Salomon", ["Mt_1:6-7"]]]],
+["Jibkhar", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Élishama", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Éliphéleth", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Nogah", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Népheg", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Japhia", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Élishama", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Éliada", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Éliphéleth", "", 231, ["né à Jérusalem"], ["3:6-8"], [], []],
+["Tamar", "f", 231, ["« leur sœur »"], ["3:9"], [], []],
+["Roboam", "", 326, [], ["3:10-14", "Mt_1:7"], [], [["Roboam", ["Mt_1:7"]]]],
+["Abija", "", 337, [], ["3:10-14", "Mt_1:7"], [], [["Abia", ["Mt_1:7"]]]],
+["Asa", "", 338, [], ["3:10-14", "Mt_1:7-8"], [], [["Asa", ["Mt_1:7-8"]]]],
+["Josaphat", "", 339, [], ["3:10-14", "Mt_1:8"], [], [["Josaphat", ["Mt_1:8"]]]],
+["Joram", "", 340, ["Mt 1:8 : « Joram engendra Ozias » ; Matthieu ne cite pas Achazia, Joas et Amatsia, que 1 Ch 3:11-12 place entre Joram et Azaria (Ozias)"], ["3:10-14", "Mt_1:8"], [], [["Joram", ["Mt_1:8"]]]],
+["Achazia", "", 341, ["maillon de 1 Ch 3:11 non cité par Matthieu, qui passe de Joram à Ozias (Mt 1:8)"], ["3:10-14"], [], []],
+["Joas", "", 342, ["maillon de 1 Ch 3:11 non cité par Matthieu, qui passe de Joram à Ozias (Mt 1:8)"], ["3:10-14"], [], []],
+["Amatsia", "", 343, ["maillon de 1 Ch 3:12 non cité par Matthieu, qui passe de Joram à Ozias (Mt 1:8)"], ["3:10-14"], [], []],
+["Azaria", "", 344, [], ["3:10-14", "Mt_1:8-9"], [], [["Ozias", ["Mt_1:8-9"]]]],
+["Jotham", "", 345, [], ["3:10-14", "5:17", "Mt_1:9"], [], [["Joatham", ["Mt_1:9"]]]],
+["Achaz", "", 346, [], ["3:10-14", "Mt_1:9"], [], [["Achaz", ["Mt_1:9"]]]],
+["Ézéchias", "", 347, [], ["3:10-14", "4:41", "Mt_1:9-10"], [], [["Ézéchias", ["Mt_1:9-10"]]]],
+["Manassé", "", 348, [], ["3:10-14", "Mt_1:10"], [], [["Manassé", ["Mt_1:10"]]]],
+["Amon", "", 349, [], ["3:10-14", "Mt_1:10"], [], [["Amon", ["Mt_1:10"]]]],
+["Josias", "", 350, ["Mt 1:11 : « Josias engendra Jéchonias et ses frères, au temps de la déportation à Babylone » ; selon 1 Ch 3:15-16, Jéconias est fils de Jehoïakim, fils de Josias"], ["3:10-14", "3:15", "Mt_1:10-11"], [], [["Josias", ["Mt_1:10-11"]]]],
+["Jokhanan", "", 351, ["premier-né"], ["3:15"], [], []],
+["Jehoïakim", "", 351, ["le second", "maillon de 1 Ch 3:15-16 non cité par Matthieu, qui passe de Josias à Jéchonias (Mt 1:11)"], ["3:15", "3:16"], [], []],
+["Sédécias", "", 351, ["le troisième"], ["3:15"], [], []],
+["Shallum", "", 351, ["le quatrième"], ["3:15"], [], []],
+["Jéconias", "", 353, [], ["3:16", "3:17-18", "Mt_1:11-12"], [], [["Jéchonias", ["Mt_1:11-12"]]]],
+["Sédécias", "", 353, [], ["3:16"], [], []],
+["Assir", "", 356, ["« Assir » peut aussi se lire « le captif »"], ["3:17-18"], [], []],
+["Shealthiel", "", 356, ["« son fils » : fils de Jéconias, ou d'Assir", "Mt 1:12 : « Jéchonias engendra Salathiel » ; Matthieu le donne pour père de Zorobabel"], ["3:17-18", "3:19", "Mt_1:12"], [], [["Salathiel", ["Mt_1:12"]]]],
+["Malkiram", "", 356, [], ["3:17-18"], [], []],
+["Pedaïa", "", 356, ["1 Ch 3:19 lui donne aussi Zorobabel pour fils ; l'arbre suit Matthieu 1:12, qui fait de Zorobabel le fils de Salathiel (Shealthiel)"], ["3:17-18", "3:19"], [], []],
+["Shenatsar", "", 356, [], ["3:17-18"], [], []],
+["Jekamia", "", 356, [], ["3:17-18"], [], []],
+["Hoshama", "", 356, [], ["3:17-18"], [], []],
+["Nedabia", "", 356, [], ["3:17-18"], [], []],
+["Zorobabel", "", 359, ["fils de Salathiel (Shealthiel) selon Mt 1:12 ; 1 Ch 3:19 le dit fils de Pedaïa, frère de Shealthiel"], ["3:19", "3:19-20", "Mt_1:12-13", "Mt_1:13"], [], [["Zorobabel", ["Mt_1:12-13"]]]],
+["Shimhi", "", 361, [], ["3:19"], [], []],
+["Meshullam", "", 366, [], ["3:19-20"], [], []],
+["Hanania", "", 366, [], ["3:19-20", "3:21"], [], []],
+["Shelomith", "f", 366, ["leur sœur"], ["3:19-20"], [], []],
+["Hashuba", "", 366, [], ["3:19-20"], [], []],
+["Ohel", "", 366, [], ["3:19-20"], [], []],
+["Bérékia", "", 366, [], ["3:19-20"], [], []],
+["Hasadia", "", 366, [], ["3:19-20"], [], []],
+["Jushab-Hésed", "", 366, [], ["3:19-20"], [], []],
+["Pelatia", "", 369, [], ["3:21"], [], []],
+["Ésaïe", "", 369, [], ["3:21"], [], []],
+["Rephaïa", "?", 369, ["3:21 : « les fils de Rephaïa, les fils d'Arnan, les fils d'Abdias, les fils de Shecania » : lien avec Hanania non précisé"], ["3:21"], [], []],
+["Arnan", "?", 369, [], ["3:21"], [], []],
+["Abdias", "?", 369, [], ["3:21"], [], []],
+["Shecania", "?", 369, [], ["3:21", "3:22"], [], []],
+["Shemahia", "", 381, ["3:22 compte « six » : Shemahia et ses cinq fils"], ["3:22"], [], []],
+["Hattush", "", 382, [], ["3:22"], [], []],
+["Jighal", "", 382, [], ["3:22"], [], []],
+["Bariakh", "", 382, [], ["3:22"], [], []],
+["Nearia", "", 382, [], ["3:22", "3:23"], [], []],
+["Shaphath", "", 382, [], ["3:22"], [], []],
+["Élioénaï", "", 386, [], ["3:23", "3:24"], [], []],
+["Ézéchias", "", 386, [], ["3:23"], [], []],
+["Azrikam", "", 386, [], ["3:23"], [], []],
+["Hodavia", "", 388, [], ["3:24"], [], []],
+["Éliashib", "", 388, [], ["3:24"], [], []],
+["Pelaïa", "", 388, [], ["3:24"], [], []],
+["Akkub", "", 388, [], ["3:24"], [], []],
+["Jokhanan", "", 388, [], ["3:24"], [], []],
+["Delaïa", "", 388, [], ["3:24"], [], []],
+["Anani", "", 388, [], ["3:24"], [], []],
+["Reaïa", "?", 311, ["fils du Shobal de 4:1-2, vraisemblablement celui de 2:50"], ["4:2"], [], []],
+["Jakhath", "", 398, ["« ce sont les familles des Tsorhathiens » (4:2)"], ["4:2"], [], []],
+["Akhumaï", "", 399, [], ["4:2"], [], []],
+["Lahad", "", 399, [], ["4:2"], [], []],
+["le père d'Étam", "?", 241, ["non nommé ; « ceux-ci sont du père d'Étam » (4:3)"], ["4:3"], [], []],
+["Jizreël", "", 402, [], ["4:3"], [], []],
+["Jishma", "", 402, [], ["4:3"], [], []],
+["Jidbash", "", 402, [], ["4:3"], [], []],
+["Hatselelponi", "f", 402, ["leur sœur"], ["4:3"], [], []],
+["Penuel", "", 241, ["père de Guedor"], ["4:4"], [], []],
+["Ézer", "", 241, ["père de Husha"], ["4:4"], [], []],
+["Akhuzzam", "", 246, ["mère : Naara"], ["4:6"], [], []],
+["Hépher", "", 246, ["mère : Naara"], ["4:6"], [], []],
+["Themni", "", 246, ["mère : Naara"], ["4:6"], [], []],
+["Akhashtari", "", 246, ["mère : Naara"], ["4:6"], [], []],
+["Tséreth", "", 246, ["mère : Hélea"], ["4:7"], [], []],
+["Tsokhar", "", 246, ["mère : Hélea"], ["4:7"], [], []],
+["Ethnan", "", 246, ["mère : Hélea"], ["4:7"], [], []],
+["Autres familles de Juda", "g", 190, ["personnes nommées au ch. 4 parmi les familles de Juda, sans parent indiqué"], ["4:8-20", "4:8-11", "4:13", "4:14", "4:15", "4:16", "4:17", "4:19", "4:20"], [], []],
+["Kots", "", 416, [], ["4:8-11", "4:8"], [], []],
+["Harum", "", 416, [], ["4:8-11", "4:8"], [], []],
+["Jahbets", "", 416, ["« plus honoré que ses frères » ; sa mère l'appela ainsi en disant : « Je l'ai enfanté avec douleur » ; Dieu exauça sa prière (4:10)"], ["4:8-11"], [], []],
+["Shukha", "", 416, ["frère de Kelub"], ["4:8-11"], [], []],
+["Kelub", "", 416, ["frère de Shukha"], ["4:8-11", "4:11"], [], []],
+["Anub", "", 417, [], ["4:8"], [], []],
+["Tsobéba", "", 417, [], ["4:8"], [], []],
+["Akharkhel", "", 418, ["« les familles d'Akharkhel »"], ["4:8"], [], []],
+["Mekhir", "", 421, [], ["4:11"], [], []],
+["Eshton", "", 425, ["« ce sont les gens de Réca » (4:12)"], ["4:11", "4:12"], [], []],
+["Beth-Rapha", "", 426, [], ["4:12"], [], []],
+["Paséakh", "", 426, [], ["4:12"], [], []],
+["Thekhinna", "", 426, ["père de la ville de Nakhash"], ["4:12"], [], []],
+["Kenaz", "", 416, [], ["4:13"], [], []],
+["Othniel", "", 430, [], ["4:13"], [], []],
+["Seraïa", "", 430, [], ["4:13", "4:14"], [], []],
+["Hathath", "", 431, [], ["4:13"], [], []],
+["Joab", "", 432, ["père de la vallée des artisans"], ["4:14"], [], []],
+["Méonothaï", "", 416, [], ["4:14"], [], []],
+["Ophra", "", 435, [], ["4:14"], [], []],
+["Jephunné", "", 416, [], ["4:15"], [], []],
+["Caleb", "", 437, ["reçut la campagne et les hameaux de Hébron (6:41)"], ["4:15", "6:41"], [], []],
+["Iru", "", 438, [], ["4:15"], [], []],
+["Éla", "", 438, [], ["4:15"], [], []],
+["Naam", "", 438, [], ["4:15"], [], []],
+["Kenaz", "", 440, ["« les fils d'Éla,… et Kenaz » : texte lacunaire"], ["4:15"], [], []],
+["Jehalléleël", "", 416, [], ["4:16"], [], []],
+["Ziph", "", 443, [], ["4:16"], [], []],
+["Zipha", "", 443, [], ["4:16"], [], []],
+["Tiria", "", 443, [], ["4:16"], [], []],
+["Asçareël", "", 443, [], ["4:16"], [], []],
+["Esdras", "", 416, [], ["4:17"], [], []],
+["Jéther", "", 448, [], ["4:17"], [], []],
+["Méred", "", 448, [], ["4:17", "4:18"], [["Bithia", "fille du Pharaon", ["4:17-18"]], ["sa femme la Juive", "", ["4:17-18"]]], []],
+["Épher", "", 448, [], ["4:17"], [], []],
+["Jalon", "", 448, [], ["4:17"], [], []],
+["Miriam", "", 450, ["mère : Bithia (« elle conçut », 4:17-18)"], ["4:17"], [], []],
+["Shammaï", "", 450, ["mère : Bithia"], ["4:17"], [], []],
+["Jishbakh", "", 450, ["père d'Eshtemoa ; mère : Bithia"], ["4:17"], [], []],
+["Jéred", "", 450, ["père de Guedor ; mère : la Juive"], ["4:18"], [], []],
+["Héber", "", 450, ["père de Soco ; mère : la Juive"], ["4:18"], [], []],
+["Jekuthiel", "", 450, ["père de Zanoakh ; mère : la Juive"], ["4:18"], [], []],
+["Hodija", "", 416, [], ["4:19"], [["sa femme", "sœur de Nakham", ["4:19"]]], []],
+["le père de Kehila", "", 459, ["le Garmien ; fils de la femme d'Hodija"], ["4:19"], [], []],
+["Eshtemoa", "", 459, ["le Maacathien"], ["4:19"], [], []],
+["Shimon", "", 416, [], ["4:20"], [], []],
+["Jishi", "", 416, [], ["4:20"], [], []],
+["Amnon", "", 462, [], ["4:20"], [], []],
+["Rinna", "", 462, [], ["4:20"], [], []],
+["Ben-Hanan", "", 462, [], ["4:20"], [], []],
+["Thilon", "", 462, [], ["4:20"], [], []],
+["Zokheth", "", 463, [], ["4:20"], [], []],
+["Ben-Zokheth", "", 463, [], ["4:20"], [], []],
+["Er", "", 203, ["père de Léca"], ["4:21-22"], [], []],
+["Lahda", "", 203, ["père de Marésha"], ["4:21-22"], [], []],
+["Jokim", "", 203, [], ["4:21-22"], [], []],
+["Joas", "", 203, ["domina en Moab"], ["4:21-22"], [], []],
+["Saraph", "", 203, ["domina en Moab"], ["4:21-22"], [], []],
+["Jashubi-Lékhem", "", 203, [], ["4:21-22"], [], []],
+["Nemuel", "", 188, [], ["4:24"], [], []],
+["Jamin", "", 188, [], ["4:24"], [], []],
+["Jarib", "", 188, [], ["4:24"], [], []],
+["Zérakh", "", 188, [], ["4:24"], [], []],
+["Saül", "", 188, [], ["4:24", "4:25"], [], []],
+["Shallum", "?", 480, ["« son fils » : vraisemblablement de Saül, dernier nommé"], ["4:25"], [], []],
+["Mibsam", "", 481, [], ["4:25"], [], []],
+["Mishma", "", 482, [], ["4:25", "4:26-27"], [], []],
+["Hammuel", "", 483, [], ["4:26-27"], [], []],
+["Zaccur", "", 484, [], ["4:26-27"], [], []],
+["Shimhi", "", 485, ["eut 16 fils et 6 filles"], ["4:26-27"], [], []],
+["Princes siméonites", "g", 188, ["« mentionnés par nom, princes dans leurs familles » ; au temps d'Ézéchias ils frappèrent les Maonites (4:34-41)"], ["4:34-38", "4:34-37"], [], []],
+["Meshobab", "", 487, [], ["4:34-37"], [], []],
+["Jamlec", "", 487, [], ["4:34-37"], [], []],
+["Amatsia", "", 487, [], ["4:34-37", "4:34"], [], []],
+["Joël", "", 487, [], ["4:34-37"], [], []],
+["Asciel", "", 487, [], ["4:34-37", "4:35"], [], []],
+["Élioénaï", "", 487, [], ["4:34-37"], [], []],
+["Jaakoba", "", 487, [], ["4:34-37"], [], []],
+["Jeshokhaïa", "", 487, [], ["4:34-37"], [], []],
+["Asçaïa", "", 487, [], ["4:34-37"], [], []],
+["Adiel", "", 487, [], ["4:34-37"], [], []],
+["Jescimiel", "", 487, [], ["4:34-37"], [], []],
+["Benaïa", "", 487, [], ["4:34-37"], [], []],
+["Shemahia", "", 487, [], ["4:34-37", "4:37"], [], []],
+["Josha", "", 490, [], ["4:34"], [], []],
+["Seraïa", "", 492, [], ["4:35"], [], []],
+["Joshibia", "", 502, [], ["4:35"], [], []],
+["Jéhu", "", 503, [], ["4:35"], [], []],
+["Shimri", "", 500, [], ["4:37"], [], []],
+["Jedaïa", "", 505, [], ["4:37"], [], []],
+["Allon", "", 506, [], ["4:37"], [], []],
+["Shiphi", "", 507, [], ["4:37"], [], []],
+["Ziza", "", 508, [], ["4:37"], [], []],
+["Chefs partis vers Séhir", "g", 188, ["500 hommes allèrent à la montagne de Séhir et frappèrent le reste d'Amalek (4:42-43)"], ["4:42"], [], []],
+["Jishi", "", 510, [], ["4:42"], [], []],
+["Pelatia", "", 511, [], ["4:42"], [], []],
+["Nearia", "", 511, [], ["4:42"], [], []],
+["Rephaïa", "", 511, [], ["4:42"], [], []],
+["Uziel", "", 511, [], ["4:42"], [], []],
+["Hénoc", "", 187, [], ["5:3"], [], []],
+["Pallu", "", 187, [], ["5:3"], [], []],
+["Hetsron", "", 187, [], ["5:3"], [], []],
+["Carmi", "", 187, [], ["5:3"], [], []],
+["Autres Rubénites", "g", 187, ["rattachement aux fils de Ruben non précisé ; aux jours de Saül, guerre contre les Hagaréniens (5:10)"], ["5:4-10", "5:4", "5:7-8"], [], []],
+["Joël", "", 520, [], ["5:4", "5:4-6"], [], []],
+["Shemahia", "", 521, [], ["5:4-6"], [], []],
+["Gog", "", 522, [], ["5:4-6"], [], []],
+["Shimhi", "", 523, [], ["5:4-6"], [], []],
+["Michée", "", 524, [], ["5:4-6"], [], []],
+["Reaïa", "", 525, [], ["5:4-6"], [], []],
+["Baal", "", 526, [], ["5:4-6"], [], []],
+["Beéra", "", 527, ["prince des Rubénites ; emmené captif par Tilgath-Pilnéser, roi d'Assyrie"], ["5:4-6"], [], []],
+["Jehiel", "", 520, ["le chef ; un des « frères » de Beéra"], ["5:7-8"], [], []],
+["Zacharie", "", 520, ["un des « frères » de Beéra"], ["5:7-8"], [], []],
+["Joël", "", 520, [], ["5:7-8", "5:8"], [], []],
+["Shéma", "", 531, [], ["5:8"], [], []],
+["Azaz", "", 532, [], ["5:8"], [], []],
+["Béla", "", 533, ["habitait à Aroër, jusqu'à Nebo et Baal-Méon"], ["5:8"], [], []],
+["Gadites en Basan", "g", 197, ["rattachement aux fils de Gad non précisé ; enregistrés aux jours de Jotham et de Jéroboam (5:17)"], ["5:11-17", "5:12", "5:14", "5:15"], [], []],
+["Joël", "", 535, ["le chef"], ["5:12"], [], []],
+["Shapham", "", 535, ["le second"], ["5:12"], [], []],
+["Jahnaï", "", 535, [], ["5:12"], [], []],
+["Shaphath", "", 535, [], ["5:12"], [], []],
+["Buz", "", 535, [], ["5:14"], [], []],
+["Jakhdo", "", 540, [], ["5:14"], [], []],
+["Jeshishaï", "", 541, [], ["5:14"], [], []],
+["Micaël", "", 542, [], ["5:14"], [], []],
+["Galaad", "", 543, [], ["5:14"], [], []],
+["Jaroakh", "", 544, [], ["5:14"], [], []],
+["Huri", "", 545, [], ["5:14"], [], []],
+["Abikhaïl", "", 546, [], ["5:14", "5:13-14"], [], []],
+["Micaël", "", 547, [], ["5:13-14"], [], []],
+["Meshullam", "", 547, [], ["5:13-14"], [], []],
+["Shéba", "", 547, [], ["5:13-14"], [], []],
+["Joraï", "", 547, [], ["5:13-14"], [], []],
+["Jahcan", "", 547, [], ["5:13-14"], [], []],
+["Zia", "", 547, [], ["5:13-14"], [], []],
+["Éber", "", 547, [], ["5:13-14"], [], []],
+["Guni", "", 535, [], ["5:15"], [], []],
+["Abdiel", "", 555, [], ["5:15"], [], []],
+["Akhi", "", 556, ["chef de leur maison de pères"], ["5:15"], [], []],
+["Chefs de la demi-tribu de Manassé", "g", 199, ["habitaient de Basan à l'Hermon ; « forts et vaillants hommes, gens de renom »"], ["5:23-24", "5:24"], [], []],
+["Épher", "", 558, [], ["5:24"], [], []],
+["Jishi", "", 558, [], ["5:24"], [], []],
+["Éliel", "", 558, [], ["5:24"], [], []],
+["Azriel", "", 558, [], ["5:24"], [], []],
+["Jérémie", "", 558, [], ["5:24"], [], []],
+["Hodavia", "", 558, [], ["5:24"], [], []],
+["Jakhdiel", "", 558, [], ["5:24"], [], []],
+["Guershom", "", 189, ["appelé Guershon en 23:6"], ["5:27", "6:1", "6:2", "6:24-28", "23:6", "23:7"], [], []],
+["Kehath", "", 189, [], ["5:27", "5:28", "6:1", "6:3", "6:7", "23:6", "23:12"], [], []],
+["Merari", "", 189, [], ["5:27", "6:1", "6:4", "23:6", "23:21", "24:26", "24:26-27", "26:10"], [], []],
+["Amram", "", 567, [], ["5:28", "5:29", "6:3", "23:12", "23:13"], [], []],
+["Jitsehar", "", 567, [], ["5:28", "6:3", "6:18-23", "23:12", "23:18", "26:29"], [], []],
+["Hébron", "", 567, [], ["5:28", "6:3", "23:12", "23:19", "26:30"], [], []],
+["Uziel", "", 567, [], ["5:28", "6:3", "23:12", "23:20"], [], []],
+["Aaron", "", 569, ["lui et ses fils offraient sur l'autel de l'holocauste et sur l'autel de l'encens (6:34) ; Hébron et d'autres villes furent données aux fils d'Aaron (6:39-45)", "« séparé pour être sanctifié comme très saint, lui et ses fils, à toujours » (23:13) ; ses fils furent répartis en 24 classes (24:1-19)"], ["5:29", "6:35-38", "9:10-13", "23:13", "24:1", "24:7-18"], [], []],
+["Moïse", "", 569, ["serviteur de Dieu (6:34)", "« homme de Dieu » ; ses fils furent attribués à la tribu de Lévi (23:14)"], ["5:29", "6:34", "23:13", "23:15"], [], []],
+["Marie", "f", 569, [], ["5:29"], [], []],
+["Nadab", "", 573, ["mourut avant son père, sans fils (24:2)"], ["5:29", "24:1"], [], []],
+["Abihu", "", 573, ["mourut avant son père, sans fils (24:2)"], ["5:29", "24:1"], [], []],
+["Éléazar", "", 573, ["exerça la sacrificature ; ses descendants formèrent 16 classes (24:2-4)"], ["5:29", "5:30-34", "6:35-38", "24:1", "24:2-6"], [], []],
+["Ithamar", "", 573, ["exerça la sacrificature ; ses descendants formèrent 8 classes (24:2-4)"], ["5:29", "24:1", "24:2-6", "24:3", "24:6"], [], []],
+["Phinées", "", 578, ["fut autrefois prince sur les portiers ; « l'Éternel était avec lui » (9:20)"], ["5:30-34", "6:35-38", "9:20"], [], []],
+["Abishua", "", 580, [], ["5:30-34", "6:35-38"], [], []],
+["Bukki", "", 581, [], ["5:30-34", "6:35-38"], [], []],
+["Uzzi", "", 582, [], ["5:30-34", "6:35-38"], [], []],
+["Zerakhia", "", 583, [], ["5:30-34", "6:35-38"], [], []],
+["Meraïoth", "", 584, [], ["5:30-34", "6:35-38"], [], []],
+["Amaria", "", 585, [], ["5:30-34", "6:35-38"], [], []],
+["Akhitub", "", 586, [], ["5:30-34", "6:35-38"], [], []],
+["Tsadok", "", 587, ["sacrificateur sous David, « des fils d'Éléazar » (24:3) : identifié ici au Tsadok de 5:34 et 6:38"], ["5:30-34", "6:35-38", "24:3", "24:6", "24:31"], [], []],
+["Akhimaats", "", 588, [], ["5:30-34", "5:35-41", "6:35-38"], [], []],
+["Azaria", "", 589, [], ["5:35-41"], [], []],
+["Jokhanan", "", 590, [], ["5:35-41"], [], []],
+["Azaria", "", 591, ["exerça la sacrificature dans la maison que Salomon bâtit à Jérusalem"], ["5:35-41"], [], []],
+["Amaria", "", 592, [], ["5:35-41"], [], []],
+["Akhitub", "", 593, [], ["5:35-41"], [], []],
+["Tsadok", "", 594, [], ["5:35-41"], [], []],
+["Shallum", "", 595, [], ["5:35-41"], [], []],
+["Hilkija", "", 596, [], ["5:35-41"], [], []],
+["Azaria", "", 597, [], ["5:35-41"], [], []],
+["Seraïa", "", 598, [], ["5:35-41"], [], []],
+["Jotsadak", "", 599, ["partit quand l'Éternel transporta Juda et Jérusalem par la main de Nebucadnetsar"], ["5:35-41"], [], []],
+["Libni", "", 566, [], ["6:2", "6:5-6"], [], []],
+["Shimhi", "", 566, [], ["6:2", "23:7", "23:10-11"], [], []],
+["Makhli", "", 568, [], ["6:4", "6:14-15", "23:21", "24:26", "23:21-22"], [], []],
+["Mushi", "", 568, [], ["6:4", "6:29-32", "23:21", "24:26", "23:23", "24:30"], [], []],
+["Jakhath", "", 601, [], ["6:5-6"], [], []],
+["Zimma", "", 605, [], ["6:5-6"], [], []],
+["Joakh", "", 606, [], ["6:5-6"], [], []],
+["Iddo", "", 607, [], ["6:5-6"], [], []],
+["Zérakh", "", 608, [], ["6:5-6"], [], []],
+["Jathraï", "", 609, [], ["6:5-6"], [], []],
+["Amminadab", "", 567, ["tête de la liste 6:7-12, parallèle à 6:18-23 avec des noms en partie différents"], ["6:7", "6:7-9"], [], []],
+["Coré", "", 611, [], ["6:7-9"], [], []],
+["Assir", "", 612, [], ["6:7-9"], [], []],
+["Elkana", "", 613, [], ["6:7-9", "6:10"], [], []],
+["Ébiasaph", "", 614, [], ["6:7-9"], [], []],
+["Assir", "", 615, [], ["6:7-9"], [], []],
+["Thakhath", "", 616, [], ["6:7-9"], [], []],
+["Uriel", "", 617, [], ["6:7-9"], [], []],
+["Ozias", "", 618, [], ["6:7-9"], [], []],
+["Saül", "", 619, [], ["6:7-9"], [], []],
+["Amasçaï", "", 614, [], ["6:10"], [], []],
+["Akhimoth", "", 614, [], ["6:10", "6:11"], [], []],
+["Elkana", "?", 622, ["« Elkana, – les fils d'Elkana » : enchaînement implicite dans le texte"], ["6:11", "6:11-12"], [], []],
+["Tsophaï", "", 623, [], ["6:11-12"], [], []],
+["Nakhath", "", 624, [], ["6:11-12"], [], []],
+["Éliab", "", 625, [], ["6:11-12"], [], []],
+["Jerokham", "", 626, [], ["6:11-12"], [], []],
+["Elkana", "", 627, ["6:13 enchaîne sur « les fils de Samuel » ; selon 6:18-19, Samuel est fils d'Elkana, fils de Jerokham"], ["6:11-12"], [], []],
+["Libni", "", 603, [], ["6:14-15"], [], []],
+["Shimhi", "", 629, [], ["6:14-15"], [], []],
+["Uzza", "", 630, [], ["6:14-15"], [], []],
+["Shimha", "", 631, [], ["6:14-15"], [], []],
+["Hagguija", "", 632, [], ["6:14-15"], [], []],
+["Asçaïa", "", 633, [], ["6:14-15"], [], []],
+["Coré", "", 570, [], ["6:18-23"], [], []],
+["Ébiasaph", "", 635, [], ["6:18-23"], [], []],
+["Assir", "", 636, [], ["6:18-23"], [], []],
+["Thakhath", "", 637, [], ["6:18-23"], [], []],
+["Sophonie", "", 638, [], ["6:18-23"], [], []],
+["Azaria", "", 639, [], ["6:18-23"], [], []],
+["Joël", "", 640, [], ["6:18-23"], [], []],
+["Elkana", "", 641, [], ["6:18-23"], [], []],
+["Amasçaï", "", 642, [], ["6:18-23"], [], []],
+["Makhath", "", 643, [], ["6:18-23"], [], []],
+["Elkana", "", 644, [], ["6:18-23"], [], []],
+["Tsuph", "", 645, [], ["6:18-23"], [], []],
+["Thoakh", "", 646, [], ["6:18-23"], [], []],
+["Éliel", "", 647, [], ["6:18-23"], [], []],
+["Jerokham", "", 648, [], ["6:18-23"], [], []],
+["Elkana", "", 649, [], ["6:18-23"], [], []],
+["Samuel", "", 650, [], ["6:18-23", "6:13"], [], []],
+["Joël", "", 651, [], ["6:18-23"], [], []],
+["Héman", "", 652, ["le chantre ; au centre, Asaph à sa droite et Éthan à sa gauche", "« le voyant du roi dans les paroles de Dieu » ; Dieu lui donna 14 fils et 3 filles (25:5)"], ["6:18-23", "25:1", "25:4-6", "25:4", "25:5"], [], []],
+["Vashni", "", 651, ["premier-né selon 6:13 ; 6:18 nomme Joël comme fils de Samuel"], ["6:13"], [], []],
+["Abija", "", 651, [], ["6:13"], [], []],
+["Jakhath", "", 566, ["fils de Guershom selon 6:28 (6:5 le place après Libni)"], ["6:24-28"], [], []],
+["Shimhi", "", 656, [], ["6:24-28"], [], []],
+["Zimma", "", 657, [], ["6:24-28"], [], []],
+["Éthan", "", 658, [], ["6:24-28"], [], []],
+["Adaïa", "", 659, [], ["6:24-28"], [], []],
+["Zérakh", "", 660, [], ["6:24-28"], [], []],
+["Ethni", "", 661, [], ["6:24-28"], [], []],
+["Malkija", "", 662, [], ["6:24-28"], [], []],
+["Baascéïa", "", 663, [], ["6:24-28"], [], []],
+["Micaël", "", 664, [], ["6:24-28"], [], []],
+["Shimha", "", 665, [], ["6:24-28"], [], []],
+["Bérékia", "", 666, [], ["6:24-28"], [], []],
+["Asaph", "", 667, ["chantre, à la droite de Héman", "prophétisait sous la direction du roi ; ses fils furent mis à part pour le chant (25:1-2)"], ["6:24-28", "25:1-2", "25:6", "25:9", "25:2"], [], []],
+["Makhli", "", 604, [], ["6:29-32", "23:23", "24:30"], [], []],
+["Shémer", "", 669, [], ["6:29-32"], [], []],
+["Bani", "", 670, [], ["6:29-32"], [], []],
+["Amtsi", "", 671, [], ["6:29-32"], [], []],
+["Hilkija", "", 672, [], ["6:29-32"], [], []],
+["Amatsia", "", 673, [], ["6:29-32"], [], []],
+["Hashabia", "", 674, [], ["6:29-32"], [], []],
+["Malluc", "", 675, [], ["6:29-32"], [], []],
+["Abdi", "", 676, [], ["6:29-32"], [], []],
+["Kishi", "", 677, [], ["6:29-32"], [], []],
+["Éthan", "", 678, ["chantre, à la gauche de Héman"], ["6:29-32"], [], []],
+["Thola", "", 191, ["chefs de maisons de pères ; 22 600 hommes aux jours de David (7:2)"], ["7:1", "7:2"], [], []],
+["Pua", "", 191, [], ["7:1"], [], []],
+["Jashub", "", 191, [], ["7:1"], [], []],
+["Shimron", "", 191, [], ["7:1"], [], []],
+["Uzzi", "", 680, [], ["7:2", "7:3"], [], []],
+["Rephaïa", "", 680, [], ["7:2"], [], []],
+["Jeriel", "", 680, [], ["7:2"], [], []],
+["Jakhmaï", "", 680, [], ["7:2"], [], []],
+["Jibsam", "", 680, [], ["7:2"], [], []],
+["Samuel", "", 680, [], ["7:2"], [], []],
+["Jizrakhia", "", 684, [], ["7:3"], [], []],
+["Micaël", "", 690, [], ["7:3"], [], []],
+["Abdias", "", 690, [], ["7:3"], [], []],
+["Joël", "", 690, [], ["7:3"], [], []],
+["Jishija", "", 690, [], ["7:3"], [], []],
+["Béla", "", 195, ["premier-né (8:1)"], ["7:6", "7:7", "8:1-2", "8:3-5"], [], []],
+["Béker", "", 195, [], ["7:6", "7:8"], [], []],
+["Jediaël", "", 195, [], ["7:6", "7:10"], [], []],
+["Etsbon", "", 695, [], ["7:7"], [], []],
+["Uzzi", "", 695, [], ["7:7"], [], []],
+["Uziel", "", 695, [], ["7:7"], [], []],
+["Jerimoth", "", 695, [], ["7:7"], [], []],
+["Iri", "", 695, [], ["7:7"], [], []],
+["Zemira", "", 696, [], ["7:8"], [], []],
+["Joash", "", 696, [], ["7:8"], [], []],
+["Éliézer", "", 696, [], ["7:8"], [], []],
+["Élioénaï", "", 696, [], ["7:8"], [], []],
+["Omri", "", 696, [], ["7:8"], [], []],
+["Jerémoth", "", 696, [], ["7:8"], [], []],
+["Abija", "", 696, [], ["7:8"], [], []],
+["Anathoth", "", 696, [], ["7:8"], [], []],
+["Alémeth", "", 696, [], ["7:8"], [], []],
+["Bilhan", "", 697, [], ["7:10"], [], []],
+["Jehush", "", 712, [], ["7:10"], [], []],
+["Benjamin", "", 712, [], ["7:10"], [], []],
+["Éhud", "", 712, [], ["7:10"], [], []],
+["Kenaana", "", 712, [], ["7:10"], [], []],
+["Zéthan", "", 712, [], ["7:10"], [], []],
+["Tarsis", "", 712, [], ["7:10"], [], []],
+["Akhishakhar", "", 712, [], ["7:10"], [], []],
+["Ir", "?", 195, ["rattachement non précisé ; peut-être Iri (7:7)"], ["7:12"], [], []],
+["Akher", "?", 195, ["rattachement non précisé"], ["7:12"], [], []],
+["Shuppim", "", 720, [], ["7:12"], [], []],
+["Huppim", "", 720, [], ["7:12"], [], []],
+["Hushim", "", 721, [], ["7:12"], [], []],
+["Jahtsiel", "", 196, [], ["7:13"], [], []],
+["Guni", "", 196, [], ["7:13"], [], []],
+["Jétser", "", 196, [], ["7:13"], [], []],
+["Shallum", "", 196, [], ["7:13"], [], []],
+["Asriel", "", 199, ["la suite du verset 7:14 est lacunaire"], ["7:14"], [], []],
+["Makir", "", 199, ["père de Galaad ; mère : la concubine syrienne"], ["7:14", "2:21", "2:23", "7:17", "7:15", "7:16", "7:18"], [["Maaca", "sœur de Huppim et de Shuppim", ["7:15"]]], []],
+["Galaad", "", 730, ["« ce sont là les fils de Galaad, fils de Makir, fils de Manassé » (7:17)"], ["7:17"], [], []],
+["Tselophkhad", "?", 730, ["« le nom du second » : rattachement grammatical incertain ; n'eut que des filles"], ["7:15"], [], []],
+["Péresh", "", 730, ["mère : Maaca"], ["7:16"], [], []],
+["Shéresh", "", 730, ["frère de Péresh"], ["7:16"], [], []],
+["Ulam", "?", 734, ["« et ses fils » : de Shéresh ou de Péresh"], ["7:16", "7:17"], [], []],
+["Rékem", "?", 734, ["« et ses fils » : de Shéresh ou de Péresh"], ["7:16"], [], []],
+["Bedan", "", 735, [], ["7:17"], [], []],
+["Moléketh", "f", 730, ["« sa sœur » : sœur de Galaad"], ["7:18"], [], []],
+["Ishhod", "", 738, [], ["7:18"], [], []],
+["Abiézer", "", 738, [], ["7:18"], [], []],
+["Makhla", "", 738, [], ["7:18"], [], []],
+["Shemida", "?", 199, ["rattachement non précisé en 7:19"], ["7:19"], [], []],
+["Akhian", "", 742, [], ["7:19"], [], []],
+["Sichem", "", 742, [], ["7:19"], [], []],
+["Likkhi", "", 742, [], ["7:19"], [], []],
+["Aniam", "", 742, [], ["7:19"], [], []],
+["Shuthélakh", "", 200, [], ["7:20-21"], [], []],
+["Béred", "", 747, [], ["7:20-21"], [], []],
+["Thakhath", "", 748, [], ["7:20-21"], [], []],
+["Elhada", "", 749, [], ["7:20-21"], [], []],
+["Thakhath", "", 750, [], ["7:20-21"], [], []],
+["Zabad", "", 751, [], ["7:20-21"], [], []],
+["Shuthélakh", "", 752, [], ["7:20-21"], [], []],
+["Ézer", "", 200, ["tué par les gens de Gath"], ["7:21-22"], [], []],
+["Elhad", "", 200, ["tué par les gens de Gath"], ["7:21-22"], [], []],
+["Beriha", "", 200, ["né « quand le malheur était dans sa maison »"], ["7:23", "7:25"], [], []],
+["Shééra", "f?", 200, ["« sa fille » : fille d'Éphraïm ou de Beriha ; bâtit Beth-Horon la basse et la haute, et Uzzen-Shééra"], ["7:24"], [], []],
+["Réphakh", "?", 756, ["« son fils » (7:25) : d'Éphraïm ou de Beriha"], ["7:25"], [], []],
+["Résheph", "?", 756, ["d'Éphraïm ou de Beriha"], ["7:25", "7:25-27"], [], []],
+["Thélakh", "?", 759, ["enchaînement implicite en 7:25"], ["7:25-27"], [], []],
+["Thakhan", "", 760, [], ["7:25-27"], [], []],
+["Lahdan", "", 761, [], ["7:25-27"], [], []],
+["Ammihud", "", 762, [], ["7:25-27"], [], []],
+["Élishama", "", 763, [], ["7:25-27"], [], []],
+["Nun", "", 764, [], ["7:25-27"], [], []],
+["Josué", "", 765, [], ["7:25-27"], [], []],
+["Jimna", "", 198, [], ["7:30"], [], []],
+["Jishva", "", 198, [], ["7:30"], [], []],
+["Jishvi", "", 198, [], ["7:30"], [], []],
+["Beriha", "", 198, [], ["7:30", "7:31"], [], []],
+["Sérakh", "f", 198, ["leur sœur"], ["7:30"], [], []],
+["Héber", "", 770, [], ["7:31", "7:32", "7:35"], [], []],
+["Malkiel", "", 770, ["père de Birzavith"], ["7:31"], [], []],
+["Japhleth", "", 772, [], ["7:32", "7:33"], [], []],
+["Shomer", "", 772, ["appelé Shémer en 7:34"], ["7:32", "7:34"], [], []],
+["Hotham", "", 772, [], ["7:32"], [], []],
+["Shua", "f", 772, ["leur sœur"], ["7:32"], [], []],
+["Pasac", "", 774, [], ["7:33"], [], []],
+["Bimhal", "", 774, [], ["7:33"], [], []],
+["Ashvath", "", 774, [], ["7:33"], [], []],
+["Akhi", "", 775, [], ["7:34"], [], []],
+["Rohga", "", 775, [], ["7:34"], [], []],
+["Hubba", "", 775, [], ["7:34"], [], []],
+["Aram", "", 775, [], ["7:34"], [], []],
+["Hélem", "?", 772, ["« son frère » (frère de Shémer) ; peut-être Hotham"], ["7:35"], [], []],
+["Tsophakh", "", 785, [], ["7:35", "7:36-37"], [], []],
+["Jimnah", "", 785, [], ["7:35"], [], []],
+["Shélesh", "", 785, [], ["7:35"], [], []],
+["Amal", "", 785, [], ["7:35"], [], []],
+["Suakh", "", 786, [], ["7:36-37"], [], []],
+["Harnépher", "", 786, [], ["7:36-37"], [], []],
+["Shual", "", 786, [], ["7:36-37"], [], []],
+["Béri", "", 786, [], ["7:36-37"], [], []],
+["Jimra", "", 786, [], ["7:36-37"], [], []],
+["Bétser", "", 786, [], ["7:36-37"], [], []],
+["Hod", "", 786, [], ["7:36-37"], [], []],
+["Shamma", "", 786, [], ["7:36-37"], [], []],
+["Shilsha", "", 786, [], ["7:36-37"], [], []],
+["Jithran", "", 786, [], ["7:36-37"], [], []],
+["Beéra", "", 786, [], ["7:36-37"], [], []],
+["Autres familles d'Aser", "g", 198, ["rattachement non précisé ; « tous ceux-là étaient fils d'Aser » (7:40)"], ["7:38-39"], [], []],
+["Jéther", "", 801, ["peut-être Jithran (7:37)"], ["7:38-39", "7:38"], [], []],
+["Ulla", "", 801, [], ["7:38-39", "7:39"], [], []],
+["Jephunné", "", 802, [], ["7:38"], [], []],
+["Pispa", "", 802, [], ["7:38"], [], []],
+["Ara", "", 802, [], ["7:38"], [], []],
+["Arakh", "", 803, [], ["7:39"], [], []],
+["Hanniel", "", 803, [], ["7:39"], [], []],
+["Ritsia", "", 803, [], ["7:39"], [], []],
+["Ashbel", "", 195, ["le second"], ["8:1-2"], [], []],
+["Akhrakh", "", 195, ["le troisième"], ["8:1-2"], [], []],
+["Nokha", "", 195, ["le quatrième"], ["8:1-2"], [], []],
+["Rapha", "", 195, ["le cinquième"], ["8:1-2"], [], []],
+["Addar", "", 695, [], ["8:3-5"], [], []],
+["Guéra", "", 695, [], ["8:3-5"], [], []],
+["Abihud", "", 695, [], ["8:3-5"], [], []],
+["Abishua", "", 695, [], ["8:3-5"], [], []],
+["Naaman", "", 695, [], ["8:3-5"], [], []],
+["Akhoakh", "", 695, [], ["8:3-5"], [], []],
+["Guéra", "", 695, [], ["8:3-5"], [], []],
+["Shephuphan", "", 695, [], ["8:3-5"], [], []],
+["Huram", "", 695, [], ["8:3-5"], [], []],
+["Autres familles de Benjamin", "g", 195, ["rattachement aux fils de Benjamin non précisé ; « tous ceux-là sont d'entre les fils de Benjamin » (8:40)", "les chefs des pères des versets 8:6-27 habitèrent à Jérusalem (8:28)"], ["8:6-40", "8:6", "8:8", "8:21", "8:27", "8:29"], [], []],
+["Éhud", "", 823, ["ses fils étaient chefs des pères des habitants de Guéba, transportés à Manakhath"], ["8:6", "8:7"], [], []],
+["Naaman", "?", 824, ["8:7 : « savoir Naaman, et Akhija, et Guéra » : filiation peu claire"], ["8:7"], [], []],
+["Akhija", "?", 824, [], ["8:7"], [], []],
+["Guéra", "?", 824, ["« lui les transporta »"], ["8:7"], [], []],
+["Uzza", "?", 824, ["« il engendra » : Éhud, ou Guéra (8:7)"], ["8:7"], [], []],
+["Akhikhud", "?", 824, ["« il engendra » : Éhud, ou Guéra"], ["8:7"], [], []],
+["Shakharaïm", "", 823, ["engendra des fils dans les champs de Moab"], ["8:8", "8:9-10", "8:11"], [["Hushim", "renvoyée", ["8:8-9"]], ["Baara", "renvoyée", ["8:8-9"]], ["Hodesh", "", ["8:8-9"]]], []],
+["Jobab", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Tsibia", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Mésha", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Malcam", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Jehuts", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Shobia", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Mirma", "", 830, ["mère : Hodesh"], ["8:9-10"], [], []],
+["Abitub", "", 830, ["mère : Hushim"], ["8:11"], [], []],
+["Elpaal", "", 830, ["mère : Hushim"], ["8:11", "8:12-13", "8:17-18"], [], []],
+["Éber", "", 839, [], ["8:12-13"], [], []],
+["Misham", "", 839, [], ["8:12-13"], [], []],
+["Shémer", "", 839, ["bâtit Ono, et Lod et ses villages"], ["8:12-13"], [], []],
+["Beriha", "", 839, ["Beriha et Shéma furent chefs des pères des habitants d'Ajalon et mirent en fuite les habitants de Gath (8:13)"], ["8:12-13", "8:14-16"], [], []],
+["Shéma", "", 839, [], ["8:12-13"], [], []],
+["Akhio", "", 843, [], ["8:14-16"], [], []],
+["Shashak", "", 843, ["« fils de Shashak » (8:25) rattachés au Shashak fils de Beriha (8:14), même chapitre"], ["8:14-16", "8:22-25"], [], []],
+["Jerémoth", "", 843, [], ["8:14-16"], [], []],
+["Zebadia", "", 843, [], ["8:14-16"], [], []],
+["Arad", "", 843, [], ["8:14-16"], [], []],
+["Éder", "", 843, [], ["8:14-16"], [], []],
+["Micaël", "", 843, [], ["8:14-16"], [], []],
+["Jishpa", "", 843, [], ["8:14-16"], [], []],
+["Jokha", "", 843, [], ["8:14-16"], [], []],
+["Zebadia", "", 839, [], ["8:17-18"], [], []],
+["Meshullam", "", 839, [], ["8:17-18"], [], []],
+["Hizki", "", 839, [], ["8:17-18"], [], []],
+["Héber", "", 839, [], ["8:17-18"], [], []],
+["Jishmeraï", "", 839, [], ["8:17-18"], [], []],
+["Jizlia", "", 839, [], ["8:17-18"], [], []],
+["Jobab", "", 839, [], ["8:17-18"], [], []],
+["Shimhi", "?", 823, ["peut-être Shéma (8:13)"], ["8:21", "8:19-21"], [], []],
+["Jakim", "", 861, [], ["8:19-21"], [], []],
+["Zicri", "", 861, [], ["8:19-21"], [], []],
+["Zabdi", "", 861, [], ["8:19-21"], [], []],
+["Éliénaï", "", 861, [], ["8:19-21"], [], []],
+["Tsilthaï", "", 861, [], ["8:19-21"], [], []],
+["Éliel", "", 861, [], ["8:19-21"], [], []],
+["Adaïa", "", 861, [], ["8:19-21"], [], []],
+["Beraïa", "", 861, [], ["8:19-21"], [], []],
+["Shimrath", "", 861, [], ["8:19-21"], [], []],
+["Jishpan", "", 846, [], ["8:22-25"], [], []],
+["Éber", "", 846, [], ["8:22-25"], [], []],
+["Éliel", "", 846, [], ["8:22-25"], [], []],
+["Abdon", "", 846, [], ["8:22-25"], [], []],
+["Zicri", "", 846, [], ["8:22-25"], [], []],
+["Hanan", "", 846, [], ["8:22-25"], [], []],
+["Hanania", "", 846, [], ["8:22-25"], [], []],
+["Élam", "", 846, [], ["8:22-25"], [], []],
+["Anthothija", "", 846, [], ["8:22-25"], [], []],
+["Jiphdeïa", "", 846, [], ["8:22-25"], [], []],
+["Penuel", "", 846, [], ["8:22-25"], [], []],
+["Jerokham", "?", 823, ["peut-être Jerémoth (8:14)"], ["8:27", "8:26-27"], [], []],
+["Shamsheraï", "", 882, [], ["8:26-27"], [], []],
+["Shekharia", "", 882, [], ["8:26-27"], [], []],
+["Athalia", "", 882, [], ["8:26-27"], [], []],
+["Jaaréshia", "", 882, [], ["8:26-27"], [], []],
+["Élie", "", 882, [], ["8:26-27"], [], []],
+["Zicri", "", 882, [], ["8:26-27"], [], []],
+["Jehiel", "", 823, ["« père de Gabaon », habitait à Gabaon ; son nom est donné en 9:35"], ["8:29", "9:35", "8:30-31"], [["Maaca", "", ["8:29"]]], []],
+["Abdon", "", 889, ["premier-né"], ["8:30-31", "9:36-37"], [], []],
+["Tsur", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Kis", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Baal", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Ner", "", 889, ["nommé dans la liste en 9:36"], ["8:30-31", "9:36-37", "8:33", "9:39", "26:28"], [], []],
+["Nadab", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Guedor", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Akhio", "", 889, [], ["8:30-31", "9:36-37"], [], []],
+["Zéker", "", 889, ["appelé Zacharie en 9:37"], ["8:30-31", "9:36-37"], [], []],
+["Mikloth", "", 889, ["nommé dans la liste en 9:37"], ["8:30-31", "9:36-37", "8:32", "9:38"], [], []],
+["Shimea", "", 899, ["appelé Shimeam en 9:38"], ["8:32", "9:38"], [], []],
+["Kis", "", 894, [], ["8:33", "9:39"], [], []],
+["Saül", "", 901, ["premier roi d'Israël ; guerre des Rubénites contre les Hagaréniens « aux jours de Saül » (5:10)"], ["8:33", "9:39", "5:10", "26:28"], [], []],
+["Jonathan", "", 902, [], ["8:33", "9:39", "8:34"], [], []],
+["Malki-Shua", "", 902, [], ["8:33", "9:39"], [], []],
+["Abinadab", "", 902, [], ["8:33", "9:39"], [], []],
+["Eshbaal", "", 902, [], ["8:33", "9:39"], [], []],
+["Merib-Baal", "", 903, [], ["8:34", "9:40"], [], []],
+["Michée", "", 907, [], ["8:34", "9:40", "8:35"], [], []],
+["Pithon", "", 908, [], ["8:35", "9:41"], [], []],
+["Mélec", "", 908, [], ["8:35", "9:41"], [], []],
+["Tharéa", "", 908, ["appelé Thakhréa en 9:41"], ["8:35", "9:41"], [], []],
+["Achaz", "", 908, [], ["8:35", "8:36", "9:42"], [], []],
+["Jehoadda", "", 912, ["appelé Jahra en 9:42"], ["8:36", "9:42"], [], []],
+["Alémeth", "", 913, [], ["8:36", "9:42"], [], []],
+["Azmaveth", "", 913, [], ["8:36", "9:42"], [], []],
+["Zimri", "", 913, [], ["8:36", "8:36-37", "9:42"], [], []],
+["Motsa", "", 916, [], ["8:36-37", "9:42"], [], []],
+["Binha", "", 917, [], ["8:36-37", "9:43"], [], []],
+["Rapha", "", 918, ["appelé Rephaïa en 9:43"], ["8:36-37", "9:43"], [], []],
+["Elhasça", "", 919, [], ["8:36-37", "9:43", "8:39"], [], []],
+["Atsel", "", 920, [], ["8:36-37", "9:43", "8:38"], [], []],
+["Azrikam", "", 921, [], ["8:38", "9:44"], [], []],
+["Bocru", "", 921, [], ["8:38", "9:44"], [], []],
+["Ismaël", "", 921, [], ["8:38", "9:44"], [], []],
+["Shéaria", "", 921, ["appelé Shearia en 9:44"], ["8:38", "9:44"], [], []],
+["Abdias", "", 921, [], ["8:38", "9:44"], [], []],
+["Hanan", "", 921, [], ["8:38", "9:44"], [], []],
+["Éshek", "", 920, ["« son frère » : frère d'Atsel (8:39)"], ["8:39", "8:39-40"], [], []],
+["Ulam", "", 928, ["premier-né ; ses fils, archers vaillants, eurent 150 fils et petits-fils (8:40)"], ["8:39-40"], [], []],
+["Jehush", "", 928, ["le second"], ["8:39-40"], [], []],
+["Éliphéleth", "", 928, ["le troisième"], ["8:39-40"], [], []],
+["Descendants de Pérets à Jérusalem", "g", 204, ["« des fils de Pérets » : rattachement exact non précisé"], ["9:4"], [], []],
+["Bani", "", 932, [], ["9:4"], [], []],
+["Imri", "", 933, [], ["9:4"], [], []],
+["Omri", "", 934, [], ["9:4"], [], []],
+["Ammihud", "", 935, [], ["9:4"], [], []],
+["Uthaï", "", 936, [], ["9:4"], [], []],
+["Shilonites à Jérusalem", "g", 190, ["« des Shilonites »"], ["9:5"], [], []],
+["Asçaïa", "", 938, ["le premier-né, avec ses fils"], ["9:5"], [], []],
+["Descendants de Zérakh à Jérusalem", "g", 205, ["« des fils de Zérakh »"], ["9:6"], [], []],
+["Jehuel", "", 940, ["avec ses frères : 690"], ["9:6"], [], []],
+["Benjamites à Jérusalem", "g", 195, ["chefs des pères ; avec leurs frères : 956 (9:9)"], ["9:7-9", "9:7-8"], [], []],
+["Hassenua", "", 942, [], ["9:7-8", "9:7"], [], []],
+["Jerokham", "", 942, [], ["9:7-8", "9:8"], [], []],
+["Micri", "", 942, [], ["9:7-8", "9:8"], [], []],
+["Jibnija", "", 942, [], ["9:7-8", "9:8"], [], []],
+["Hodavia", "", 943, [], ["9:7"], [], []],
+["Meshullam", "", 947, [], ["9:7"], [], []],
+["Sallu", "", 948, [], ["9:7"], [], []],
+["Jibneïa", "", 944, [], ["9:8"], [], []],
+["Uzzi", "", 945, [], ["9:8"], [], []],
+["Éla", "", 951, [], ["9:8"], [], []],
+["Rehuel", "", 946, [], ["9:8"], [], []],
+["Shephatia", "", 953, [], ["9:8"], [], []],
+["Meshullam", "", 954, [], ["9:8"], [], []],
+["Sacrificateurs à Jérusalem", "g", 573, ["rattachement exact à la lignée d'Aaron non précisé ; avec leurs frères : 1 760 (9:13)"], ["9:10-13", "9:10-12"], [], []],
+["Jedahia", "", 956, [], ["9:10-12"], [], []],
+["Joïarib", "", 956, [], ["9:10-12"], [], []],
+["Jakin", "", 956, [], ["9:10-12"], [], []],
+["Akhitub", "", 956, [], ["9:10-12", "9:11"], [], []],
+["Malkija", "", 956, [], ["9:10-12", "9:12"], [], []],
+["Immer", "", 956, [], ["9:10-12", "9:12"], [], []],
+["Meraïoth", "", 960, [], ["9:11"], [], []],
+["Tsadok", "", 963, [], ["9:11"], [], []],
+["Meshullam", "", 964, [], ["9:11"], [], []],
+["Hilkija", "", 965, [], ["9:11"], [], []],
+["Azaria", "", 966, ["« prince de la maison de Dieu »"], ["9:11"], [], []],
+["Pashkhur", "", 961, [], ["9:12"], [], []],
+["Jerokham", "", 968, [], ["9:12"], [], []],
+["Adaïa", "", 969, [], ["9:12"], [], []],
+["Meshillémith", "", 962, [], ["9:12"], [], []],
+["Meshullam", "", 971, [], ["9:12"], [], []],
+["Jakhzéra", "", 972, [], ["9:12"], [], []],
+["Adiel", "", 973, [], ["9:12"], [], []],
+["Mahçaï", "", 974, [], ["9:12"], [], []],
+["Lévites à Jérusalem", "g", 189, ["lévites habitant Jérusalem (9:14-16)"], ["9:14-16", "9:14", "9:15", "9:16"], [], []],
+["Hashabia", "", 976, ["« des fils de Merari »"], ["9:14"], [], []],
+["Azrikam", "", 977, [], ["9:14"], [], []],
+["Hashub", "", 978, [], ["9:14"], [], []],
+["Shemahia", "", 979, [], ["9:14"], [], []],
+["Bakbakkar", "", 976, [], ["9:15"], [], []],
+["Héresh", "", 976, [], ["9:15"], [], []],
+["Galal", "", 976, [], ["9:15"], [], []],
+["Asaph", "?", 976, ["probablement le chantre Asaph (6:24)"], ["9:15"], [], []],
+["Zicri", "", 984, [], ["9:15"], [], []],
+["Michée", "", 985, [], ["9:15"], [], []],
+["Matthania", "", 986, [], ["9:15"], [], []],
+["Jeduthun", "", 976, ["prophétisait avec la harpe pour célébrer et louer l'Éternel (25:3) ; ses fils furent mis à part pour le chant (25:1)"], ["9:16", "25:1", "25:3", "25:6"], [], []],
+["Galal", "", 988, [], ["9:16"], [], []],
+["Shemahia", "", 989, [], ["9:16"], [], []],
+["Abdias", "", 990, [], ["9:16"], [], []],
+["Elkana", "", 976, [], ["9:16"], [], []],
+["Asa", "", 992, [], ["9:16"], [], []],
+["Bérékia", "", 993, ["habitait les villages des Netophathites"], ["9:16"], [], []],
+["Portiers", "g", 189, ["portiers des seuils, 212 en tout, établis par David et Samuel le voyant (9:22)", "classes des portiers, Corites et fils de Merari, réparties par le sort entre les portes (26:1-19)"], ["9:17-32", "9:17", "9:19", "26:1-19", "26:4", "26:16"], [], []],
+["Akkub", "", 995, [], ["9:17"], [], []],
+["Talmon", "", 995, [], ["9:17"], [], []],
+["Akhiman", "", 995, [], ["9:17"], [], []],
+["Coré", "", 995, [], ["9:19", "9:17"], [], []],
+["Ébiasaph", "", 999, [], ["9:17", "9:19"], [], []],
+["Koré", "", 1000, [], ["9:17", "9:19", "26:1"], [], []],
+["Shallum", "", 1001, ["chef des portiers (9:17) ; les Corites gardaient les seuils de la tente"], ["9:17", "9:19", "9:31"], [], []],
+["Matthithia", "", 1002, ["premier-né ; chargé des gâteaux cuits sur la plaque"], ["9:31"], [], []],
+["Meshélémia", "?", 1001, ["« Meshélémia, fils de Koré » (26:1) : rattaché au Koré de 9:19 ; appelé Shélémia en 26:14", "« des fils d'Asaph » (26:1) ; ses fils et frères : 18 (26:9) ; le sort du levant (26:14)"], ["26:1", "9:21", "26:2", "26:14", "26:9", "26:2-3"], [], []],
+["Zacharie", "", 1004, ["portier à l'entrée de la tente d'assignation (9:21) ; premier-né (26:2) ; « sage conseiller », le sort du nord (26:14)"], ["9:21", "26:2", "26:14"], [], []],
+["Autres personnes citées", "g", -1, ["personnes nommées en 1 Chroniques 1–9 sans place dans une généalogie", "5:19 nomme aussi Jetur, Naphish et Nodab, peuples alliés aux Hagaréniens"], ["5:6", "5:26", "5:17", "5:41", "9:22"], [], []],
+["Tilgath-Pilnéser", "", 1006, ["roi d'Assyrie"], ["5:6", "5:26"], [], []],
+["Pul", "", 1006, ["roi d'Assyrie"], ["5:6", "5:26"], [], []],
+["Jéroboam", "", 1006, ["roi d'Israël"], ["5:17"], [], []],
+["Nebucadnetsar", "", 1006, ["transporta Juda et Jérusalem"], ["5:41"], [], []],
+["Samuel", "", 1006, ["« Samuel, le voyant » : probablement le Samuel de 6:13 et 6:18"], ["9:22", "26:28"], [], []],
+["Lahdan", "", 566, ["« des Guershonites » (23:7) ; 6:2 nomme plutôt Libni à cette place"], ["23:7", "23:8", "26:21", "23:9"], [], []],
+["Jekhiel", "", 1012, ["le premier ; appelé Jekhiéli en 26:21", "26:22 présente Zétham et Joël comme les fils de Jekhiéli, et non comme ses frères"], ["23:8", "26:21"], [], []],
+["Zétham", "", 1012, ["préposé, avec Joël, sur les trésors de la maison de l'Éternel (26:22)"], ["23:8", "26:22"], [], []],
+["Joël", "", 1012, [], ["23:8", "26:22"], [], []],
+["Shimhi", "?", 1012, ["23:9 : ses fils sont « les chefs des pères de Lahdan » ; sans doute un autre Shimhi que le fils de Guershom (23:10)"], ["23:9"], [], []],
+["Shelomith", "", 1016, [], ["23:9"], [], []],
+["Haziel", "", 1016, [], ["23:9"], [], []],
+["Haran", "", 1016, [], ["23:9"], [], []],
+["Jakhath", "", 602, ["le chef"], ["23:10-11"], [], []],
+["Ziza", "", 602, ["le second"], ["23:10-11"], [], []],
+["Jehush", "", 602, ["compté avec Beriha pour une seule classe"], ["23:10-11"], [], []],
+["Beriha", "", 602, ["compté avec Jehush pour une seule classe"], ["23:10-11"], [], []],
+["Guershom", "", 574, [], ["23:15", "23:16"], [], []],
+["Éliézer", "", 574, [], ["23:15", "23:17"], [], []],
+["Shebuel", "", 1024, ["le chef ; surintendant des trésors (26:24) ; sans doute le « Shubaël, des fils d'Amram » de 24:20"], ["23:16", "24:20", "26:24"], [], []],
+["Jekhdia", "", 1026, [], ["24:20"], [], []],
+["Rekhabia", "", 1025, ["le chef ; n'eut pas d'autres fils ; ses fils furent très nombreux"], ["23:17", "24:21", "26:25"], [], []],
+["Jishija", "", 1028, ["le chef"], ["24:21"], [], []],
+["Ésaïe", "", 1028, [], ["26:25"], [], []],
+["Joram", "", 1030, [], ["26:25"], [], []],
+["Zicri", "", 1031, [], ["26:25"], [], []],
+["Shelomith", "", 1032, ["préposé, avec ses frères, sur les trésors des choses saintes consacrées par David, Samuel, Saül, Abner et Joab (26:26-28)"], ["26:25"], [], []],
+["Shelomith", "", 570, ["le chef ; appelé Shelomoth en 24:22"], ["23:18", "24:22"], [], []],
+["Jakhath", "", 1034, [], ["24:22"], [], []],
+["Kenania", "?", 570, ["« d'entre les Jitseharites » : intendant et juge pour les affaires extérieures, avec ses fils"], ["26:29"], [], []],
+["Jerija", "", 571, ["le chef ; chef des Hébronites (26:31)", "la quarantième année du règne de David, on trouva à Jahzer de Galaad des Hébronites vaillants ; avec ses frères, 2 700 chefs des pères, il fut établi sur les Rubénites, les Gadites et la demi-tribu de Manassé (26:31-32)"], ["23:19", "24:23", "26:31"], [], []],
+["Amaria", "", 571, ["le second"], ["23:19", "24:23"], [], []],
+["Jakhaziel", "", 571, ["le troisième"], ["23:19", "24:23"], [], []],
+["Jekamham", "", 571, ["le quatrième"], ["23:19", "24:23"], [], []],
+["Hashabia", "?", 571, ["« d'entre les Hébronites » : avec ses frères, 1 700 hommes pour l'administration d'Israël à l'ouest du Jourdain"], ["26:30"], [], []],
+["Michée", "", 572, ["le chef"], ["23:20", "24:24-25", "24:24"], [], []],
+["Jishija", "", 572, ["le second"], ["23:20", "24:24-25", "24:25"], [], []],
+["Shamir", "", 1042, [], ["24:24"], [], []],
+["Zacharie", "", 1043, [], ["24:25"], [], []],
+["Éléazar", "", 603, ["mourut sans fils, n'eut que des filles, que les fils de Kis, leurs frères, épousèrent"], ["23:21-22", "24:28"], [], []],
+["Kis", "", 603, [], ["23:21-22", "24:29"], [], []],
+["Jerakhmeël", "", 1047, [], ["24:29"], [], []],
+["Éder", "", 604, [], ["23:23", "24:30"], [], []],
+["Jerémoth", "", 604, ["appelé Jerimoth en 24:30"], ["23:23", "24:30"], [], []],
+["Jaazija", "?", 568, ["« les fils de Jaazija, son fils » (24:26-27) : fils de Merari selon la lecture la plus directe"], ["24:26-27", "24:27"], [], []],
+["Shoham", "", 1051, [], ["24:27"], [], []],
+["Zaccur", "", 1051, [], ["24:27"], [], []],
+["Ibri", "", 1051, [], ["24:27"], [], []],
+["Hosa", "?", 568, ["« d'entre les fils de Merari » : descendant, place exacte non précisée ; ses fils et frères : 13 ; le sort du couchant, avec Shuppim (26:16)"], ["26:10", "26:10-11", "26:16"], [], []],
+["Shimri", "", 1055, ["le chef : son père l'établit chef bien qu'il ne soit pas le premier-né"], ["26:10-11"], [], []],
+["Hilkija", "", 1055, ["le second"], ["26:10-11"], [], []],
+["Tebalia", "", 1055, ["le troisième"], ["26:10-11"], [], []],
+["Zacharie", "", 1055, ["le quatrième"], ["26:10-11"], [], []],
+["Abiathar", "?", 579, ["Akhimélec, « des fils d'Ithamar », est « fils d'Abiathar » (24:3, 24:6) ; rattachement exact à Ithamar non précisé"], ["24:3", "24:6", "24:31"], [], []],
+["Akhimélec", "", 1060, ["répartit les classes avec Tsadok, devant le roi David"], ["24:3", "24:6", "24:31"], [], []],
+["Classes de sacrificateurs", "g", 573, ["24 chefs de classes tirés au sort (24:7-18) ; 16 issus d'Éléazar, 8 d'Ithamar, sans répartition nominative"], ["24:7-18", "24:7-12", "24:13-18"], [], []],
+["Jehoïarib", "", 1062, ["1er sort"], ["24:7-12"], [], []],
+["Jedahia", "", 1062, ["2e sort"], ["24:7-12"], [], []],
+["Harim", "", 1062, ["3e sort"], ["24:7-12"], [], []],
+["Seorim", "", 1062, ["4e sort"], ["24:7-12"], [], []],
+["Malkija", "", 1062, ["5e sort"], ["24:7-12"], [], []],
+["Mijamin", "", 1062, ["6e sort"], ["24:7-12"], [], []],
+["Kots", "", 1062, ["7e sort"], ["24:7-12"], [], []],
+["Abija", "", 1062, ["8e sort"], ["24:7-12"], [], []],
+["Jéshua", "", 1062, ["9e sort"], ["24:7-12"], [], []],
+["Shecania", "", 1062, ["10e sort"], ["24:7-12"], [], []],
+["Éliashib", "", 1062, ["11e sort"], ["24:7-12"], [], []],
+["Jakim", "", 1062, ["12e sort"], ["24:7-12"], [], []],
+["Huppa", "", 1062, ["13e sort"], ["24:13-18"], [], []],
+["Jéshébeab", "", 1062, ["14e sort"], ["24:13-18"], [], []],
+["Bilga", "", 1062, ["15e sort"], ["24:13-18"], [], []],
+["Immer", "", 1062, ["16e sort"], ["24:13-18"], [], []],
+["Hézir", "", 1062, ["17e sort"], ["24:13-18"], [], []],
+["Pitsets", "", 1062, ["18e sort"], ["24:13-18"], [], []],
+["Pethakhia", "", 1062, ["19e sort"], ["24:13-18"], [], []],
+["Ézéchiel", "", 1062, ["20e sort"], ["24:13-18"], [], []],
+["Jakin", "", 1062, ["21e sort"], ["24:13-18"], [], []],
+["Gamul", "", 1062, ["22e sort"], ["24:13-18"], [], []],
+["Delaïa", "", 1062, ["23e sort"], ["24:13-18"], [], []],
+["Maazia", "", 1062, ["24e sort"], ["24:13-18"], [], []],
+["Autres lévites (ch. 23-26)", "g", 189, ["lévites nommés dans les chapitres 23 à 26 sans filiation précise"], ["24:6", "26:20"], [], []],
+["Nethaneël", "", 1087, [], ["24:6"], [], []],
+["Shemahia", "", 1088, ["le scribe, d'entre les lévites ; inscrivit les classes devant le roi"], ["24:6"], [], []],
+["Akhija", "", 1087, ["préposé sur les trésors de la maison de Dieu et des choses saintes"], ["26:20"], [], []],
+["Zaccur", "", 668, ["3e sort (25:10)"], ["25:2", "25:10"], [], []],
+["Joseph", "", 668, ["1er sort (25:9)"], ["25:2", "25:9"], [], []],
+["Nethania", "", 668, ["5e sort (25:12)"], ["25:2", "25:12"], [], []],
+["Ashareéla", "", 668, ["appelé Jeshareéla en 25:14 ; 7e sort"], ["25:2", "25:14"], [], []],
+["Guedalia", "", 988, ["2e sort (25:9)"], ["25:3", "25:9"], [], []],
+["Tseri", "", 988, ["appelé Jitseri en 25:11 ; 4e sort"], ["25:3", "25:11"], [], []],
+["Ésaïe", "", 988, ["8e sort (25:15)"], ["25:3", "25:15"], [], []],
+["Hashabia", "", 988, ["12e sort (25:19)"], ["25:3", "25:19"], [], []],
+["Matthithia", "", 988, ["14e sort (25:21)"], ["25:3", "25:21"], [], []],
+["Shimhi", "", 988, ["nom ajouté entre crochets dans Darby ; 10e sort (25:17)"], ["25:3", "25:17"], [], []],
+["Bukkija", "", 653, ["6e sort (25:13)"], ["25:4", "25:13"], [], []],
+["Matthania", "", 653, ["9e sort (25:16)"], ["25:4", "25:16"], [], []],
+["Uziel", "", 653, ["appelé Azareël en 25:18 ; 11e sort"], ["25:4", "25:18"], [], []],
+["Shebuel", "", 653, ["appelé Shubaël en 25:20 ; 13e sort"], ["25:4", "25:20"], [], []],
+["Jerimoth", "", 653, ["appelé Jerémoth en 25:22 ; 15e sort"], ["25:4", "25:22"], [], []],
+["Hanania", "", 653, ["16e sort (25:23)"], ["25:4", "25:23"], [], []],
+["Hanani", "", 653, ["18e sort (25:25)"], ["25:4", "25:25"], [], []],
+["Éliatha", "", 653, ["appelé Élijatha en 25:27 ; 20e sort"], ["25:4", "25:27"], [], []],
+["Guiddalthi", "", 653, ["22e sort (25:29)"], ["25:4", "25:29"], [], []],
+["Romamthi-Ézer", "", 653, ["24e sort (25:31)"], ["25:4", "25:31"], [], []],
+["Joshbekasha", "", 653, ["17e sort (25:24)"], ["25:4", "25:24"], [], []],
+["Mallothi", "", 653, ["19e sort (25:26)"], ["25:4", "25:26"], [], []],
+["Hothir", "", 653, ["21e sort (25:28)"], ["25:4", "25:28"], [], []],
+["Makhazioth", "", 653, ["23e sort (25:30)"], ["25:4", "25:30"], [], []],
+["trois filles de Héman", "f", 653, ["non nommées (25:5)"], ["25:5"], [], []],
+["Jediaël", "", 1004, ["le second"], ["26:2-3"], [], []],
+["Zebadia", "", 1004, ["le troisième"], ["26:2-3"], [], []],
+["Jathniel", "", 1004, ["le quatrième"], ["26:2-3"], [], []],
+["Élam", "", 1004, ["le cinquième"], ["26:2-3"], [], []],
+["Jokhanan", "", 1004, ["le sixième"], ["26:2-3"], [], []],
+["Élioénaï", "", 1004, ["le septième"], ["26:2-3"], [], []],
+["Obed-Édom", "", 995, ["« car Dieu l'avait béni » ; le sort du midi, et à ses fils la maison des approvisionnements (26:15) ; 62 descendants vaillants (26:8)"], ["26:4", "26:8", "26:15", "26:4-5"], [], []],
+["Shemahia", "", 1122, ["premier-né ; ses fils gouvernèrent la maison de leur père"], ["26:4-5", "26:6-7"], [], []],
+["Jozabad", "", 1122, ["le second"], ["26:4-5"], [], []],
+["Joakh", "", 1122, ["le troisième"], ["26:4-5"], [], []],
+["Sacar", "", 1122, ["le quatrième"], ["26:4-5"], [], []],
+["Nethaneël", "", 1122, ["le cinquième"], ["26:4-5"], [], []],
+["Ammiel", "", 1122, ["le sixième"], ["26:4-5"], [], []],
+["Issacar", "", 1122, ["le septième"], ["26:4-5"], [], []],
+["Peülthaï", "", 1122, ["le huitième"], ["26:4-5"], [], []],
+["Othni", "", 1123, [], ["26:6-7"], [], []],
+["Rephaël", "", 1123, [], ["26:6-7"], [], []],
+["Obed", "", 1123, [], ["26:6-7"], [], []],
+["Elzabad", "", 1123, [], ["26:6-7"], [], []],
+["Élihu", "", 1123, ["« ses frères, hommes vaillants » : peut-être frère d'Elzabad"], ["26:6-7"], [], []],
+["Semakia", "", 1123, ["« ses frères, hommes vaillants » : peut-être frère d'Elzabad"], ["26:6-7"], [], []],
+["Shuppim", "", 995, ["avec Hosa, le sort du couchant, près de la porte de Shalléketh"], ["26:16"], [], []],
+["Abner", "?", 894, ["« Abner, fils de Ner » (26:28) : rattaché au Ner de 8:33 ; il peut s'agir d'un homonyme"], ["26:28"], [], []],
+["Abiud", "m", 366, ["fils de Zorobabel selon Mt 1:13 ; absent de la liste des fils de Zorobabel en 1 Ch 3:19-20"], ["Mt_1:13", "Mt_1:13-16"], [], []],
+["Éliakim", "m", 1139, [], ["Mt_1:13-16"], [], []],
+["Azor", "m", 1140, [], ["Mt_1:13-16"], [], []],
+["Sadok", "m", 1141, [], ["Mt_1:13-16"], [], []],
+["Achim", "m", 1142, [], ["Mt_1:13-16"], [], []],
+["Éliud", "m", 1143, [], ["Mt_1:13-16"], [], []],
+["Éléazar", "m", 1144, [], ["Mt_1:13-16"], [], []],
+["Matthan", "m", 1145, [], ["Mt_1:13-16"], [], []],
+["Jacob", "m", 1146, [], ["Mt_1:13-16"], [], []],
+["Joseph", "m", 1147, ["« l'époux de Marie »"], ["Mt_1:13-16", "Mt_1:1", "Mt_1:16-17"], [["Marie", "« de laquelle est né Jésus » (Mt 1:16)", ["Mt_1:16"]]], []],
+["Jésus", "m", 1148, ["« qui est appelé Christ » ; Mt 1:16 dit qu'il est « né » de Marie, sans écrire que Joseph l'engendra ; placé sous Joseph, l'époux de Marie, comme dans la généalogie de Matthieu", "Mt 1:17 : quatorze générations d'Abraham à David, quatorze de David à la déportation à Babylone, et quatorze de la déportation au Christ"], ["Mt_1:1", "Mt_1:16-17"], [], []]];
+const CH=[["Jésus-Christ", 1149], ["Adam", 0], ["Noé", 9], ["Abraham", 87], ["Ésaü (Édom)", 115], ["Israël et ses 12 fils", 116], ["Juda", 190], ["David", 231], ["Lévi", 189], ["Moïse", 574], ["Aaron", 573], ["Benjamin", 195], ["Saül", 902], ["Autres citations", 1006], ["Tout l'arbre", -1]];
+const P=D.map((r,i)=>({i,name:r[0],f:r[1],par:r[2],notes:r[3],refs:r[4],sp:r[5],al:(r[6]||[]).filter(a=>a[0]!==r[0]),mt:(r[6]||[]).length>0||r[1].includes('m'),kids:[],n:0}));
+const refTxt=r=>r.startsWith('Mt_')?'Mt '+r.slice(3):'1 Ch '+r;
+P.forEach(p=>{if(p.par>=0)P[p.par].kids.push(p.i)});
+for(let i=P.length-1;i>=0;i--){const p=P[i];if(p.par>=0)P[p.par].n+=p.n+1}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'").toLowerCase();
+const isG=p=>p.f.includes('g');
+const persons=P.filter(p=>!isG(p)).length;
+const spouses=P.reduce((a,p)=>a+p.sp.length,0);
+document.getElementById('stats').textContent=`${persons.toLocaleString('fr-FR')} personnes, clans et peuples, plus ${spouses} épouses et mères, tirés des chapitres 1 à 9 et 23 à 26, d'Adam aux habitants de Jérusalem après l'exil, avec les classes de lévites, de sacrificateurs, de chantres et de portiers, et la généalogie de Jésus en Matthieu 1. Textes : Darby (1 Chroniques), Segond 1910 (Matthieu).`;
+const roots=P.filter(p=>p.par<0).map(p=>p.i);
+const LINE={"jesus": 1149, "pre": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 59, 66, 67, 68, 83, 84, 85, 86], "blocks": [{"t": "D'Abraham à David", "r": "Mt 1:2-6", "items": [[87, "", "", 0], [88, "", "", 0], [116, "", "", 0], [190, "", "et ses frères", 0], [204, "de Thamar", "et Zara", 0], [206, "", "", 0], [217, "", "", 0], [219, "", "", 0], [220, "", "", 0], [221, "", "", 0], [222, "de Rahab", "", 0], [223, "de Ruth", "", 0], [224, "", "", 0], [231, "le roi", "", 0]]}, {"t": "De David à la déportation à Babylone", "r": "Mt 1:6-11", "items": [[326, "de la femme d'Urie", "", 0], [337, "", "", 0], [338, "", "", 0], [339, "", "", 0], [340, "", "", 0], [341, "", "", 0], [345, "", "", 0], [346, "", "", 0], [347, "", "", 0], [348, "", "", 0], [349, "", "", 0], [350, "", "", 0], [351, "", "", 0], [356, "", "et ses frères, au temps de la déportation à Babylone", 0]]}, {"t": "De la déportation au Christ", "r": "Mt 1:12-16", "items": [[359, "", "", 0], [366, "", "", 0], [1139, "", "", 0], [1140, "", "", 0], [1141, "", "", 0], [1142, "", "", 0], [1143, "", "", 0], [1144, "", "", 0], [1145, "", "", 0], [1146, "", "", 0], [1147, "", "", 0], [1148, "", "l'époux de Marie,", 0], [1149, "de laquelle est né", "qui est appelé Christ", 0]]}]};
+const CL=new Set();{let k=LINE.jesus;while(k>=0){CL.add(k);k=P[k].par}}
+let root=0,sel=-1,view='arbre';const open=new Set(),openC=new Set(),full=new Set();
+const anc=i=>{const a=[];while(P[i].par>=0){i=P[i].par;a.unshift(i)}return a};
+const chainable=p=>p.kids.length===1&&!isG(p)&&!isG(P[p.kids[0]]);
+const chain=i=>{const c=[i];while(chainable(P[c[c.length-1]]))c.push(P[c[c.length-1]].kids[0]);return c};
+const lastOf=i=>{const c=chain(i);return c[c.length-1]};
+function openLevels(i,lv){if(lv<=0)return;const l=lastOf(i);if(P[l].kids.length){open.add(l);P[l].kids.forEach(k=>openLevels(k,lv-1))}}
+function nmBtn(j,first){const p=P[j];const cls=['nm'];if(isG(p))cls.push('g');if(p.f.includes('p'))cls.push('p');if(CL.has(j))cls.push(p.mt?'cl':'cl2');if(j===LINE.jesus)cls.push('jx');if(j===sel)cls.push('on');
+ return `<button class="${cls.join(' ')}" data-s="${j}">${esc(p.name)}${p.f.includes('f')?'<i> f.</i>':''}${p.f.includes('p')?'<i> peuple</i>':''}${p.al.length?`<i> (${esc(p.al.map(a=>a[0]).join(', '))})</i>`:''}${p.mt&&!CL.has(j)?'<b class="mt">Mt</b>':''}${p.f.includes('?')?'<sup>?</sup>':''}</button>`}
+function li(i){const c=chain(i),l=c[c.length-1],p=P[l],has=p.kids.length>0,o=open.has(l);
+ const cl=[];if(P[i].f.includes('?'))cl.push('unc');if(CL.has(i))cl.push('cl');const cls=cl.length?` class="${cl.join(' ')}"`:'';
+ return `<li${cls}><div class="row">${has?`<button class="tg" data-t="${l}" aria-expanded="${o}" aria-label="${o?'Replier':'Déplier'} ${esc(p.name)}">${o?'−':'+'}</button>`:'<span class="tg0"></span>'}<span class="chain">${c.map((j,k)=>nmBtn(j,k===0)).join('<span class="sep">›</span>')}${has?`<span class="cnt" title="descendance citée">${P[l].n}</span>`:''}</span></div>${has&&o?`<ul>${p.kids.map(li).join('')}</ul>`:''}</li>`}
+function shownKids(i){const p=P[i];if(!openC.has(i))return[];if(CL.has(i)&&i!==LINE.jesus&&!full.has(i))return p.kids.filter(k=>CL.has(k));return p.kids}
+function cbox(i){const p=P[i],k=shownKids(i),hid=p.kids.length-k.length;const c=['bx'];
+ if(CL.has(i))c.push(p.mt?'cl':'cl2');if(isG(p))c.push('g');if(p.f.includes('?'))c.push('unc');if(p.f.includes('p'))c.push('p');if(i===LINE.jesus)c.push('jx');if(i===sel)c.push('on');
+ const nm=i===LINE.jesus?'Jésus-Christ':p.name;
+ const sub=i===LINE.jesus?'« qui est appelé Christ » (Mt 1:16)':p.al.length?p.al.map(a=>a[0]).join(', '):'';
+ let ft='';
+ if(p.kids.length){if(!openC.has(i))ft=`<button class="bt" data-k="${i}" aria-expanded="false">+ ${p.kids.length} ${isG(p)?'nom'+(p.kids.length>1?'s':''):'enfant'+(p.kids.length>1?'s':'')}</button>`;
+  else if(hid>0)ft=`<button class="bt" data-f="${i}">+ ${hid} autre${hid>1?'s':''} enfant${hid>1?'s':''}</button>`;
+  else if(CL.has(i)&&full.has(i)&&p.kids.length>1)ft=`<button class="bt" data-f="${i}">− masquer les frères</button>`;
+  else if(!(CL.has(i)&&!full.has(i)))ft=`<button class="bt" data-k="${i}" aria-expanded="true">− replier</button>`}
+ return `<div class="${c.join(' ')}"><button class="bn" data-s="${i}">${esc(nm)}${p.f.includes('f')?' <i>(f.)</i>':''}${p.f.includes('?')?'<sup style="color:var(--acc)">?</sup>':''}${sub?`<small>${esc(sub)}</small>`:''}</button>${ft}</div>`}
+function crec(i){const k=shownKids(i);return `<li${CL.has(i)?' class="cl"':''}>${cbox(i)}${k.length?`<ul${CL.has(i)?' class="g"':''}>${k.map(crec).join('')}</ul>`:''}</li>`}
+function draw(){
+ const r=root===-1?roots:[root];
+ const A=view==='arbre';
+ document.getElementById('tree').innerHTML=A?'':r.map(li).join('');
+ document.getElementById("cvis").innerHTML=A?`<ul>${r.map(crec).join('')}</ul>`:'';
+ document.getElementById('hint2').style.display=A?'':'none';
+ document.getElementById('vA').setAttribute('aria-pressed',A);document.getElementById('vL').setAttribute('aria-pressed',!A);
+ const a=root===-1?[]:anc(root);
+ document.getElementById('crumb').innerHTML=a.length?`<button data-r="${a[0]}">${esc(P[a[0]].name)}</button>`+a.slice(1).map(j=>`<span>›</span><button data-r="${j}">${esc(P[j].name)}</button>`).join('')+'<span>›</span>':'<span>Début de l\'arbre</span>';
+ const cr=document.getElementById('crumb');cr.scrollLeft=cr.scrollWidth;
+ document.getElementById('up').disabled=root===-1||P[root].par<0;
+}
+function setRoot(i){root=i;if(view==='arbre'){openC.add(i);full.add(i)}else openLevels(i,2);draw();document.getElementById('tw').scrollIntoView({block:'nearest'});centerOn(i)}
+function centerOn(j){const b=document.querySelector(`#tw [data-s="${j}"]`);if(!b)return;const w=document.getElementById('tw'),r=b.getBoundingClientRect(),wr=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(wr.left+wr.width/2)}
+function under(j,r){while(j>=0){if(j===r)return true;j=P[j].par}return false}
+function reveal(j){
+ if(view==='arbre'){const a=anc(j);if(root===-1||!under(j,root))root=a[0]??j;let c=j;while(P[c].par>=0&&c!==root){const pa=P[c].par;openC.add(pa);if(CL.has(pa)&&!CL.has(c))full.add(pa);c=pa}select(j,true);return}
+ const a=anc(j);if(root===-1||!under(j,root)||a.length-a.indexOf(root)>6){root=a.length>3?a[a.length-3]:(a[0]??j)}
+ let k=j;while(P[k].par>=0&&k!==root){k=P[k].par;open.add(lastOf(k))}
+ open.add(lastOf(root));
+ select(j,true)}
+function relLabel(p){if(isG(p))return'Groupe';if(p.f.includes('p'))return'Peuple ou clan issu de';return p.f.includes('f')?'Fille de':'Fils de'}
+function detail(){
+ const d=document.getElementById('det');if(sel<0){return}
+ const p=P[sel],par=p.par>=0?P[p.par]:null;let h=`<h2>${esc(p.name)}</h2>`;
+ if(par){h+=`<p class="rel">${isG(par)&&!isG(p)?'Classé dans':relLabel(p)} <button data-v="${par.i}">${esc(par.name)}</button></p>`}else h+=`<p class="rel">Début d'une généalogie</p>`;
+ if(p.al.length)h+=`<p class="rel">Appelé ${esc(p.al.map(a=>a[0]).join(', '))} en Matthieu 1</p>`;
+ if(p.f.includes('m'))h+=`<p class="rel">Ajouté d'après Matthieu 1:1-17 (Segond 1910)</p>`;
+ if(p.f.includes('?'))h+=`<p class="unc-t">Rattachement incertain : le texte ne précise pas exactement le lien.</p>`;
+ if(p.notes.length)h+=`<h3>Ce que dit le texte</h3><ul>${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`;
+ if(p.sp.length)h+=`<h3>${p.sp.length>1?'Épouses et mères citées':'Épouse citée'}</h3><ul>${p.sp.map(s=>`<li>${esc(s[0])}${s[1]?' : '+esc(s[1]):''}</li>`).join('')}</ul>`;
+ if(p.kids.length)h+=`<h3>${isG(p)?'Personnes du groupe':'Enfants cités'} (${p.kids.length}) · descendance citée : ${p.n}</h3><div class="kids">${p.kids.map(k=>`<button data-v="${k}">${esc(P[k].name)}</button>`).join('')}</div>`;
+ if(p.refs.length)h+=`<h3>Versets</h3><div class="refs">${p.refs.map(r=>`<span>${esc(refTxt(r))}</span>`).join('')}</div>`;
+ h+=`<div class="act">${p.kids.length?`<button data-r="${p.i}">Centrer l'arbre ici</button>`:''}<button class="x" id="cls">Fermer</button></div>`;
+ d.innerHTML=h;document.getElementById('side').classList.add('on')}
+function select(j,scroll){sel=j;draw();detail();
+ if(scroll){const b=document.querySelector(`#tw [data-s="${j}"]`);if(b){b.scrollIntoView({block:innerWidth<900?'start':'center',inline:'center',behavior:'smooth'});b.classList.add('flash')}}}
+const lnBtn=([j,b,a])=>{const p=P[j],mn=p.al.length?p.al[0][0]:p.name;return `${b?`<em>${esc(b)}</em>`:''}<button data-v="${j}"${j===LINE.jesus?' style="font-weight:800;color:var(--gold)"':''}>${esc(mn)}${mn!==p.name?`<small>${esc(p.name)}</small>`:''}</button>${a?`<em>${esc(a)}</em>`:''}`};
+const lnRow=items=>items.map((it,k)=>(k===0?'':it[3]?' ':'<span class="sep">›</span>')+lnBtn(it)).join('');
+document.getElementById('pre').innerHTML=lnRow(LINE.pre.map(j=>[j,'','',0]));
+document.getElementById('blocks').innerHTML=LINE.blocks.map(b=>`<div class="blk"><h3>${esc(b.t)} <small>${esc(b.r)}</small></h3><div class="ln">${lnRow(b.items)}</div></div>`).join('');
+document.getElementById('jgo').addEventListener('click',()=>reveal(LINE.jesus));
+document.getElementById('chips').innerHTML=CH.map(([l,i])=>`<button data-c="${i}">${esc(l)}</button>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.k){const i=+t.dataset.k;openC.has(i)?openC.delete(i):openC.add(i);if(!CL.has(i))full.add(i);draw();return}
+ if(t.dataset.f){const i=+t.dataset.f;full.has(i)?full.delete(i):full.add(i);draw();return}
+ if(t.id==='vA'||t.id==='vL'){view=t.id==='vA'?'arbre':'liste';if(view==='liste'&&root>=0)openLevels(root,2);draw();if(sel>=0)select(sel,true);return}
+ if(t.dataset.t){const l=+t.dataset.t;open.has(l)?open.delete(l):open.add(l);draw();return}
+ if(t.dataset.s){select(+t.dataset.s,false);return}
+ if(t.dataset.v){reveal(+t.dataset.v);return}
+ if(t.dataset.r!==undefined){setRoot(+t.dataset.r);return}
+ if(t.dataset.c!==undefined){const i=+t.dataset.c;if(i===LINE.jesus){reveal(i);return}if(i===-1){root=-1;roots.forEach(r=>{openLevels(r,1);openC.add(r)});draw()}else{setRoot(i)}return}
+ if(t.id==='cls'){document.getElementById('side').classList.remove('on');sel=-1;draw();return}
+ if(t.id==='up'&&root>=0&&P[root].par>=0){setRoot(anc(root).slice(-3)[0]);return}
+ if(t.id==='all'){const st=[root===-1?roots:[root]].flat();if((root===-1?P.length:P[root].n)>400&&!t.dataset.ok){t.dataset.ok=1;t.textContent='Plus de 400 noms : toucher encore';return}
+  delete t.dataset.ok;t.textContent='Tout déplier ici';const f=i=>{const l=lastOf(i);if(P[l].kids.length){open.add(l);P[l].kids.forEach(f)}};st.forEach(f);const g=i=>{if(P[i].kids.length){openC.add(i);full.add(i);P[i].kids.forEach(g)}};st.forEach(g);draw();return}
+ if(t.id==='fold'){open.clear();openLevels(root===-1?roots[0]:root,1);full.clear();openC.clear();initC();if(root>=0){openC.add(root);if(!CL.has(root))full.add(root)}draw();return}
+ if(t.dataset.h!==undefined){q.value='';res.classList.remove('on');reveal(+t.dataset.h);return}
+});
+const q=document.getElementById('q'),res=document.getElementById('res');
+const IDX=P.map(p=>({n:norm([p.name,...p.al.map(a=>a[0])].join(' | ')),x:norm(p.notes.join(' ')+' '+p.sp.map(s=>s[0]+' '+s[1]).join(' '))}));
+function path(i){const a=anc(i).slice(-3).map(j=>P[j].name);return a.join(' › ')}
+q.addEventListener('input',()=>{const v=norm(q.value.trim());if(v.length<2){res.classList.remove('on');return}
+ const a=[],b=[];IDX.forEach((x,i)=>{if(x.n.startsWith(v)||x.n.includes(' '+v)||x.n.includes(v))a.push(i);else if(x.x.includes(v))b.push(i)});
+ a.sort((i,j)=>(IDX[j].n.startsWith(v))-(IDX[i].n.startsWith(v)));
+ const L=[...a.slice(0,40).map(i=>[i,'']),...b.slice(0,15).map(i=>[i,'mentionné dans la fiche'])];
+ res.innerHTML=L.length?L.map(([i,m])=>`<button data-h="${i}">${esc(P[i].name)}${P[i].al.length?' ('+esc(P[i].al.map(a=>a[0]).join(', '))+')':''}${P[i].f.includes('f')?' (f.)':''} <small>${esc(path(i)||'début')}${P[i].refs[0]?' · '+esc(refTxt(P[i].refs[0])):''}${m?' · '+m:''}</small></button>`).join(''):'<div class="none">Aucun nom trouvé.</div>';
+ res.classList.add('on')});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){res.classList.remove('on')}if(e.key==='Enter'){const b=res.querySelector('button');if(b)b.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('side').classList.remove('on')}});
+function initC(){let k=P[LINE.jesus].par;while(k>=0){openC.add(k);k=P[k].par}}
+initC();openLevels(0,2);draw();requestAnimationFrame(()=>centerOn(0));
+}
+</script>
+</body>
+</html>

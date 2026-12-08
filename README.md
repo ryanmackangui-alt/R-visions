@@ -9,6 +9,12 @@ Mini-applications web de révision, une par cours. Chaque appli est une seule pa
 | SQL (R5.04) | racine | [ouvrir](https://ryanmackangui-alt.github.io/R-visions/) |
 | Propriété intellectuelle (R5.02, A. Mbotaingar) | `pi/` | [ouvrir](https://ryanmackangui-alt.github.io/R-visions/pi/) |
 
+## Autres pages
+
+| Page | Dossier | Lien |
+| --- | --- | --- |
+| D'Adam à Jésus-Christ : arbre généalogique interactif (1 Chroniques 1 à 9 et 23 à 26, Matthieu 1:1-17) | `genealogie-christ/` | [ouvrir](https://ryanmackangui-alt.github.io/R-visions/genealogie-christ/) |
+
 ## Créer l'appli d'un nouveau cours
 
 Dans une session Claude Code ouverte sur ce dépôt, il suffit d'écrire par exemple :
